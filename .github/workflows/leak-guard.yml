@@ -4,6 +4,7 @@
 name: leak-guard
 
 on:
+  workflow_dispatch: # re-run by hand after a GitHub outage
   push:
     branches: [main]
   pull_request:
