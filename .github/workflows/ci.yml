@@ -1,7 +1,7 @@
 name: CI
 
 on:
-  workflow_dispatch:  # re-run by hand after a GitHub outage
+  workflow_dispatch: # re-run by hand after a GitHub outage
   pull_request:
   push:
     branches: [main]
