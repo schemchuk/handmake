@@ -1,0 +1,93 @@
+{
+  "tenantId": "faden-und-stimmung",
+  "postId": "01M8NTXDM0XKA4NJYQW0FJGJ7P",
+  "channels": {
+    "telegram": {
+      "status": "pending",
+      "remoteIds": [],
+      "updatedAt": "2026-11-30T09:44:39.429Z",
+      "editPlan": {
+        "version": 1,
+        "type": "wotw-poll",
+        "entryRefs": [
+          "01M86WWCMBMESMX1DQRK6VF2CX",
+          "01M86X1X61MJ6NCSDPGZGKY41J",
+          "01M86YJ3V8WZ16K81XPNW36QJM",
+          "01M89SJ99M93J8BVAWEVPKWE4J",
+          "01M8BWBCQZ7AQXTKEV8X75EA8H",
+          "01M8BYXT2AVXJMMYBHQJZ0AWZD",
+          "01M8BZ23ZXDY1V04CGNN4EKV5S",
+          "01M8BZ5WPGD86PT2BMM7ZN4QSG",
+          "01M8CBFMYH2T41HH7QM9YRFRZ8"
+        ],
+        "allowNames": true,
+        "pollLanguage": "uk",
+        "settings": {
+          "channelId": "TELEGRAM_CHANNEL_ID",
+          "joinUrl": "https://t.me/Faden_und_Stimmung",
+          "canonical": {
+            "links": true,
+            "baseUrl": "https://fadenundstimmung.de",
+            "defaultLanguage": "de",
+            "section": "posts"
+          }
+        },
+        "operations": [
+          {
+            "kind": "mediaGroup",
+            "photoIndexes": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "caption": "Роботи тижня. Голосуйте за номер у Telegram або напишіть у коментарі лише номер роботи звичайними цифрами (1, 2, …), без емодзі.\n\n1. {entry:01M86WWCMBMESMX1DQRK6VF2CX}\n2. {entry:01M86X1X61MJ6NCSDPGZGKY41J}\n3. {entry:01M86YJ3V8WZ16K81XPNW36QJM}\n4. {entry:01M89SJ99M93J8BVAWEVPKWE4J}\n5. {entry:01M8BWBCQZ7AQXTKEV8X75EA8H}\n6. {entry:01M8BYXT2AVXJMMYBHQJZ0AWZD}\n7. {entry:01M8BZ23ZXDY1V04CGNN4EKV5S}\n8. {entry:01M8BZ5WPGD86PT2BMM7ZN4QSG}\n9. {entry:01M8CBFMYH2T41HH7QM9YRFRZ8}\n\nОригінальна робота",
+            "captionLang": "uk"
+          },
+          {
+            "kind": "poll",
+            "question": "Яка робота тижня вам найбільше подобається?",
+            "options": [
+              "No 1",
+              "No 2",
+              "No 3",
+              "No 4",
+              "No 5",
+              "No 6",
+              "No 7",
+              "No 8",
+              "No 9"
+            ],
+            "replyToOp": 0
+          },
+          {
+            "kind": "message",
+            "text": "Werke der Woche. Stimmt in Telegram ab oder schreibt nur die Nummer mit normalen Ziffern (1, 2, …) in einen Kommentar, ohne Emojis.\n\n1. {entry:01M86WWCMBMESMX1DQRK6VF2CX}\n2. {entry:01M86X1X61MJ6NCSDPGZGKY41J}\n3. {entry:01M86YJ3V8WZ16K81XPNW36QJM}\n4. {entry:01M89SJ99M93J8BVAWEVPKWE4J}\n5. {entry:01M8BWBCQZ7AQXTKEV8X75EA8H}\n6. {entry:01M8BYXT2AVXJMMYBHQJZ0AWZD}\n7. {entry:01M8BZ23ZXDY1V04CGNN4EKV5S}\n8. {entry:01M8BZ5WPGD86PT2BMM7ZN4QSG}\n9. {entry:01M8CBFMYH2T41HH7QM9YRFRZ8}\n\nOriginalarbeit\n\nKanal abonnieren: https://t.me/Faden_und_Stimmung",
+            "lang": "de",
+            "replyToOp": 0
+          }
+        ]
+      }
+    },
+    "instagram": {
+      "status": "pending",
+      "remoteIds": [],
+      "updatedAt": "2026-11-30T09:44:39.429Z"
+    },
+    "facebook": {
+      "status": "pending",
+      "remoteIds": [],
+      "updatedAt": "2026-11-30T09:44:39.429Z"
+    },
+    "threads": {
+      "status": "pending",
+      "remoteIds": [],
+      "updatedAt": "2026-11-30T09:44:39.429Z"
+    }
+  }
+}
