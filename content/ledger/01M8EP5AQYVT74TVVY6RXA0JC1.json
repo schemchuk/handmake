@@ -34,8 +34,8 @@
     "pinterest": {
       "status": "failed",
       "remoteIds": [],
-      "error": "Pinterest timed out waiting for video processing",
-      "updatedAt": "2026-12-01T08:00:55.306Z"
+      "error": "Pinterest Pin creation failed (HTTP 400)",
+      "updatedAt": "2026-12-01T10:00:44.071Z"
     }
   }
 }
