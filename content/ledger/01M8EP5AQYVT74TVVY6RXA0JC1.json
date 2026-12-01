@@ -32,9 +32,10 @@
       "updatedAt": "2026-11-30T19:16:50.716Z"
     },
     "pinterest": {
-      "status": "pending",
+      "status": "failed",
       "remoteIds": [],
-      "updatedAt": "2026-11-30T17:30:46.375Z"
+      "error": "Pinterest timed out waiting for video processing",
+      "updatedAt": "2026-12-01T08:00:55.306Z"
     }
   }
 }
