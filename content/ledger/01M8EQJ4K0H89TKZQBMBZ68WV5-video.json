@@ -3,10 +3,11 @@
   "postId": "01M8EQJ4K0H89TKZQBMBZ68WV5-video",
   "channels": {
     "telegram": {
-      "status": "failed",
-      "remoteIds": [],
-      "error": "Не вдалося опублікувати відео роботи. Повторіть публікацію.",
-      "updatedAt": "2026-12-01T20:45:46.666Z"
+      "status": "done",
+      "remoteIds": [
+        183
+      ],
+      "updatedAt": "2026-12-01T23:01:03.675Z"
     }
   }
 }
