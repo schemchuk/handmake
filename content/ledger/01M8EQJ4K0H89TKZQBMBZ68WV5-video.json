@@ -1,0 +1,12 @@
+{
+  "tenantId": "faden-und-stimmung",
+  "postId": "01M8EQJ4K0H89TKZQBMBZ68WV5-video",
+  "channels": {
+    "telegram": {
+      "status": "failed",
+      "remoteIds": [],
+      "error": "Не вдалося опублікувати відео роботи. Повторіть публікацію.",
+      "updatedAt": "2026-12-01T20:45:46.666Z"
+    }
+  }
+}
