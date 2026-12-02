@@ -81,7 +81,7 @@ describe('Pinterest', () => {
       `${api}/media/234`,
       `${api}/pins`,
     ]);
-    expect(sleep).toHaveBeenCalledExactlyOnceWith(3000);
+    expect(sleep).toHaveBeenCalledExactlyOnceWith(10_000);
     expect(JSON.parse(String(fetchImpl.mock.calls.at(-1)?.[1]?.body))).toEqual({
       board_id: '123',
       title: 'Schal',
@@ -107,8 +107,8 @@ describe('Pinterest', () => {
     await expect(createPinterestAdapter({ fetchImpl, sleep }).deliver(ops, ctx)).rejects.toThrow(
       'Pinterest timed out waiting for video processing',
     );
-    expect(sleep).toHaveBeenCalledTimes(19);
-    expect(fetchImpl.mock.calls.filter(([url]) => url === `${api}/media/234`)).toHaveLength(20);
+    expect(sleep).toHaveBeenCalledTimes(29);
+    expect(fetchImpl.mock.calls.filter(([url]) => url === `${api}/media/234`)).toHaveLength(30);
     expect(fetchImpl.mock.calls.some(([url]) => url === `${api}/pins`)).toBe(false);
   });
 });
