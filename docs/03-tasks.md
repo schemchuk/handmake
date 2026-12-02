@@ -3548,3 +3548,22 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
   канали: так» and the approved job carries every tenant channel; tapping it once → «ні» and `[]`.
 - Tests (`--maxWorkers=2`, only `apps/bot/test/work-session.test.ts`): both paths above, for an
   existing collection and for a new one; update tests that expected `[]` by default.
+
+### T83 — Dependency audit red: cross-spawn and ws (`ci`)
+- Status: todo.
+- Owner: claude-code · Reviewer: none · Depends on: none
+- Problem (2026-12-02): `pnpm audit --audit-level high` fails since the daily run of
+  2026-12-02 02:43 UTC (green on 2026-11-30), so the `ci` job of every PR and the
+  "Daily dependency audit" on `main` are red. New advisories, both in dev/build tooling only:
+  - critical `cross-spawn` 7.0.6 (GHSA-ghv9-86vm-4v8m, command injection on Windows with
+    batch files), patched in 7.1.0; via eslint and typescript-eslint.
+  - high `ws` 8.21.0 (GHSA-37g9-w4hg-h9qr, memory DoS via pong responses), patched in
+    8.23.0; via `miniflare` and `wrangler` of `apps/bot` (devDependencies).
+  Seen when PR #208 had to be merged with red CI.
+- Change: bump the parents if their new releases already pull the patched versions
+  (`pnpm update -r eslint typescript-eslint wrangler miniflare`); otherwise add
+  `cross-spawn@7: ^7.1.0` and `ws@8: ^8.23.0` to `overrides` in `pnpm-workspace.yaml`.
+  No `ignoreGhsas` entry: patched versions exist.
+- Acceptance: `pnpm audit --audit-level high` exits 0; lint, typecheck and tests pass;
+  `wrangler dev` of the bot starts; the next daily audit on `main` is green.
+- Tests: the existing CI suite (`--maxWorkers=2` locally); no new tests.
