@@ -1,0 +1,61 @@
+{
+  "tenantId": "faden-und-stimmung",
+  "postId": "01M844DZG0EK25TF3YM2FKKZ10",
+  "channels": {
+    "telegram": {
+      "status": "pending",
+      "remoteIds": [],
+      "updatedAt": "2026-12-02T19:35:24.777Z",
+      "editPlan": {
+        "version": 1,
+        "type": "wotw-result",
+        "entryRefs": [
+          "01M8BZ23ZXDY1V04CGNN4EKV5S"
+        ],
+        "allowNames": true,
+        "pollLanguage": "uk",
+        "settings": {
+          "channelId": "TELEGRAM_CHANNEL_ID",
+          "joinUrl": "https://t.me/Faden_und_Stimmung",
+          "canonical": {
+            "links": true,
+            "baseUrl": "https://fadenundstimmung.de",
+            "defaultLanguage": "de",
+            "section": "posts"
+          }
+        },
+        "operations": [
+          {
+            "kind": "mediaGroup",
+            "photoIndexes": [
+              0
+            ],
+            "caption": "Робота тижня за вибором авторки: {entry:01M8BZ23ZXDY1V04CGNN4EKV5S}.\n\nОригінальна робота",
+            "captionLang": "uk"
+          },
+          {
+            "kind": "message",
+            "text": "Werk der Woche nach Wahl der Autorin: {entry:01M8BZ23ZXDY1V04CGNN4EKV5S}.\n\nOriginalarbeit\n\nKanal abonnieren: https://t.me/Faden_und_Stimmung",
+            "lang": "de",
+            "replyToOp": 0
+          }
+        ]
+      }
+    },
+    "instagram": {
+      "status": "pending",
+      "remoteIds": [],
+      "updatedAt": "2026-12-02T19:35:24.777Z"
+    },
+    "facebook": {
+      "status": "pending",
+      "remoteIds": [],
+      "updatedAt": "2026-12-02T19:35:24.777Z"
+    },
+    "threads": {
+      "status": "pending",
+      "remoteIds": [],
+      "updatedAt": "2026-12-02T19:35:24.777Z"
+    }
+  }
+}
