@@ -25,7 +25,7 @@ const ctx: DeliverContext = {
   video: new Uint8Array([1, 2, 3]),
 };
 
-function endpoint({ pending = false, rotate = false } = {}) {
+function endpoint({ pending = false, rotate = false, rejectPin = false } = {}) {
   let polls = 0;
   return vi.fn<typeof fetch>(async (input, init) => {
     switch (String(input)) {
@@ -52,7 +52,9 @@ function endpoint({ pending = false, rotate = false } = {}) {
       case `${api}/media/234`:
         return Response.json({ status: ++polls === 1 || pending ? 'processing' : 'succeeded' });
       case `${api}/pins`:
-        return Response.json({ id: '345' });
+        return rejectPin
+          ? Response.json({ code: 1, message: 'Invalid\n cover' }, { status: 400 })
+          : Response.json({ id: '345' });
       default:
         throw new Error('Unexpected request');
     }
@@ -110,5 +112,12 @@ describe('Pinterest', () => {
     expect(sleep).toHaveBeenCalledTimes(29);
     expect(fetchImpl.mock.calls.filter(([url]) => url === `${api}/media/234`)).toHaveLength(30);
     expect(fetchImpl.mock.calls.some(([url]) => url === `${api}/pins`)).toBe(false);
+  });
+
+  it("names Pinterest's reason when it rejects the Pin", async () => {
+    const fetchImpl = endpoint({ rejectPin: true });
+    await expect(
+      createPinterestAdapter({ fetchImpl, sleep: async () => {} }).deliver(ops, ctx),
+    ).rejects.toThrow('Pinterest Pin creation failed (HTTP 400): Invalid cover');
   });
 });

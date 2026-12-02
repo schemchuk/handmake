@@ -47,8 +47,17 @@ export function createPinterestAdapter(options: Options = {}): ChannelAdapter {
     }).catch(() => {
       throw new PinterestAdapterError(`Pinterest ${step} request failed`);
     });
-    if (!response.ok)
-      throw new PinterestAdapterError(`Pinterest ${step} failed (HTTP ${response.status})`);
+    if (!response.ok) {
+      // Pinterest explains a rejection in `message`; keep it so a failed run says why.
+      const body: unknown = await response.json().catch(() => undefined);
+      const message =
+        body && typeof body === 'object' && 'message' in body && typeof body.message === 'string'
+          ? `: ${truncate(body.message.replace(/\s+/g, ' '), 200)}`
+          : '';
+      throw new PinterestAdapterError(
+        `Pinterest ${step} failed (HTTP ${response.status})${message}`,
+      );
+    }
     return response;
   };
   const json = async (url: string, step: string, init?: RequestInit) => {
