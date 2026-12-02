@@ -102,6 +102,7 @@ async function run(channels: string[], env: NodeJS.ProcessEnv = secrets) {
     env: {
       PUBLISH_CALLBACK_URL: 'https://example.invalid/callback',
       PUBLISH_CALLBACK_SECRET: 'fixture',
+      CONTENT_RAW_BASE_URL: 'https://raw.example.invalid',
       ...env,
     },
     git: { commit: async () => true, push: async () => {} },
@@ -137,9 +138,7 @@ it.each(['image', 'video'])(
       description: de.description.slice(0, 500),
       link: `${origin}/works/${id.toLowerCase()}/`,
     });
-    const cover = expect.stringMatching(
-      new RegExp(`^${origin}/work-media/${id.toLowerCase()}/photo-1\\.jpg/\\d+\\.webp$`),
-    );
+    const cover = `https://raw.example.invalid/content/works/${id}/photos/photo-1.jpg`;
     expect(pin.media_source).toEqual(
       kind === 'video'
         ? { source_type: 'video_id', media_id: '234', cover_image_url: cover }

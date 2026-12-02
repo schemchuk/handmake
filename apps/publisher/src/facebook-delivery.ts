@@ -12,7 +12,7 @@ import { contentRawBaseUrl, contentRawPhotoUrl } from './instagram-delivery';
  */
 
 export interface PrepareMetaPhotoDeliveryDeps {
-  network?: 'Facebook' | 'Threads';
+  network?: 'Facebook' | 'Threads' | 'Pinterest';
   env: NodeJS.ProcessEnv;
   git: GitCommitter;
   /** Repo-relative item directory (e.g. content/posts/<folder>), aligned with the caller's git paths. */
