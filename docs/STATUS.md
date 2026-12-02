@@ -9,7 +9,9 @@
   `REEL_HANDOFF_BOT_URL`. T80a merged (PR #195), Worker `2a7c57cd`, migration 0028 applied.
   YouTube stays off: the tenant YAML has no `youtube` key.
 - **Branch:** `main`.
-- **Last commit:** `618b729` feat: enable Pinterest channel in sandbox (H20) (PR #199).
+- **Last commit:** `e59e1a9` fix(deps): override cross-spawn and ws to patched versions (T83) (PR #209).
+- **T83 done 2026-12-02:** audit green again (manual daily-audit run on `main` passed); no bot deploy
+  needed (dev tooling only).
 - **PR #199 merged 2026-11-27** (author Codex, reviewer Claude Code): tenant YAML `pinterest` with
   `sandbox: true`; no bot deploy needed (the Worker reads the YAML from GitHub, 5 min cache).
 - **T81 deployed 2026-11-23** (PR #197, `7283de7`), Worker `d7542c5c` (deployed by Volodymyr).
