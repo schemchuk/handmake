@@ -3550,7 +3550,8 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
   existing collection and for a new one; update tests that expected `[]` by default.
 
 ### T83 — Dependency audit red: cross-spawn and ws (`ci`)
-- Status: todo.
+- Status: done (2026-12-02): overrides `cross-spawn@7: ^7.1.0` (→ 7.1.2) and `ws@8: ^8.23.0`
+  (→ 8.23.1); miniflare 4.20260730 pins `ws` 8.21.0 exactly, so a parent bump could not help.
 - Owner: claude-code · Reviewer: none · Depends on: none
 - Problem (2026-12-02): `pnpm audit --audit-level high` fails since the daily run of
   2026-12-02 02:43 UTC (green on 2026-11-30), so the `ci` job of every PR and the
