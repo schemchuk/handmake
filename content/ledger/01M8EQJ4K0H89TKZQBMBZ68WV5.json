@@ -34,8 +34,8 @@
     "pinterest": {
       "status": "failed",
       "remoteIds": [],
-      "error": "Pinterest Pin creation failed (HTTP 400)",
-      "updatedAt": "2026-12-02T08:14:47.720Z"
+      "error": "Pinterest Pin creation failed (HTTP 400): The format of the image is not supported",
+      "updatedAt": "2026-12-02T08:23:38.439Z"
     }
   }
 }
