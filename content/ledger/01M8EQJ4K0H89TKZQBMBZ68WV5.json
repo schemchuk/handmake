@@ -32,10 +32,11 @@
       "updatedAt": "2026-12-01T23:16:54.357Z"
     },
     "pinterest": {
-      "status": "failed",
-      "remoteIds": [],
-      "error": "Pinterest Pin creation failed (HTTP 400): The format of the image is not supported",
-      "updatedAt": "2026-12-02T08:23:38.439Z"
+      "status": "done",
+      "remoteIds": [
+        "271904896250054947"
+      ],
+      "updatedAt": "2026-12-02T08:31:52.848Z"
     }
   }
 }
