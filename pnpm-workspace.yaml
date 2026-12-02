@@ -6,11 +6,14 @@ allowBuilds:
   sharp: true
   workerd: true
 # Security floors for transitive dependencies whose parents pin vulnerable versions
-# (miniflare pins sharp/undici; typescript-estree pins minimatch). Remove once parents catch up.
+# (miniflare pins sharp/undici/ws; typescript-estree pins minimatch; eslint locks cross-spawn 7.0.6).
+# Remove once parents catch up.
 overrides:
   sharp: ^0.35.5
   undici@7: ^7.30.2
   minimatch@10: ^11.0.1
+  cross-spawn@7: ^7.1.0
+  ws@8: ^8.23.0
 # Temporary audit exceptions (Volodymyr's OK 2026-11-18). Remove each once a patched version exists.
 auditConfig:
   ignoreGhsas:
