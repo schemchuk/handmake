@@ -3,9 +3,6 @@
   "postId": "01M844DZG0EK25TF3YM2FKKZ10",
   "channels": {
     "telegram": {
-      "status": "pending",
-      "remoteIds": [],
-      "updatedAt": "2026-12-02T19:35:24.777Z",
       "editPlan": {
         "version": 1,
         "type": "wotw-result",
@@ -40,7 +37,13 @@
             "replyToOp": 0
           }
         ]
-      }
+      },
+      "status": "done",
+      "remoteIds": [
+        190,
+        191
+      ],
+      "updatedAt": "2026-12-02T19:35:27.341Z"
     },
     "instagram": {
       "status": "pending",
