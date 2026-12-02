@@ -1,6 +1,5 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import sharp from 'sharp';
 
 import {
   createFacebookAdapter,
@@ -19,8 +18,6 @@ import {
   postPollLanguage,
   canonicalLinkSettings,
   canonicalUrl,
-  workPhotoPath,
-  workPhotoWidths,
   channelDelay,
   channelLabel,
   ChannelRegistry,
@@ -466,9 +463,21 @@ export async function runPublish(
           throw new PublishError('Pinterest needs SECRETS_WRITE_TOKEN before refreshing');
         const site = tenant.site!;
         if (post.siteExcluded) throw new PublishError('Pinterest requires a public work page');
-        const { width } = await sharp(photoBytes[0]!).metadata();
-        const coverWidth = Math.min(width, workPhotoWidths[0]);
-        photoUrls = [site.baseUrl + workPhotoPath(post.id, post.photos[0]!, coverWidth)];
+        // Pinterest rejects a WebP video cover ("format of the image is not supported"),
+        // so the cover is the work's committed JPEG by raw URL, as for Meta.
+        const prepared = await prepareMetaPhotoDelivery({
+          network: 'Pinterest',
+          env,
+          git,
+          repoDir: photoRepoDir,
+          fileNames: post.photos.slice(0, 1),
+          ops,
+          startAt,
+          contentAlreadyPushed: contentPushed,
+          logger: log,
+        });
+        contentPushed = contentPushed || prepared.pushed;
+        photoUrls = prepared.photoUrls;
         settings = { ...config, link: canonicalUrl(site, 'works', post.id, config.language) };
       } else if (channel === 'facebook' || channel === 'threads') {
         // Meta fetches the item's own committed photos by raw-GitHub URL;
