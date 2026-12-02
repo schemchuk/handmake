@@ -91,8 +91,9 @@ export function createPinterestAdapter(options: Options = {}): ChannelAdapter {
     body.append('file', new Blob([video], { type: 'video/mp4' }), 'video.mp4');
     await request(uploadUrl.href, 'media upload', { method: 'POST', body });
     const sleep = options.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
-    for (let attempt = 0; attempt < 20; attempt++) {
-      if (attempt) await sleep(3000);
+    // Pinterest often needs minutes to process a reel; wait up to ~5 minutes.
+    for (let attempt = 0; attempt < 30; attempt++) {
+      if (attempt) await sleep(10_000);
       const { status } = await json(`${api}/media/${id}`, 'media status', { headers });
       if (status === 'succeeded') return id;
       if (status === 'failed') throw new PinterestAdapterError('Pinterest video processing failed');
