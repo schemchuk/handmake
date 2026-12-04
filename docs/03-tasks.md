@@ -3584,3 +3584,17 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
 - Acceptance: old and new YAML both parse to `weekdays`; a reminder fires on each listed
   day and names that day's meeting; /kreis/ in de and uk shows both days.
 - Tests: core tenant schema, bot `announcements`, site `schedule` (targeted, `--maxWorkers=2`).
+
+### T85 — Site: say what the circle is, for people and answer engines (`site`)
+- Status: in progress (2026-12-04).
+- Owner: claude-code · Reviewer: none · Depends on: none
+- Problem (2026-12-04): an AEO audit (OpenAEO method, site check) found the front page has
+  ~880 characters of text and never says what the circle is, when or where; no `/llms.txt`.
+  Crawler access, robots.txt, canonicals and schema were fine.
+- Change: the front page shows the author's /kreis/ text with when/where and a link to
+  /kreis/, and uses it as meta description; the Organization JSON-LD adds `description`
+  and `location`; `/llms.txt` is built from the same config. No new texts are written.
+  Sitemap `lastmod` stays out (needs a date per page; later if wanted).
+- Acceptance: both front pages show the intro; `/llms.txt` lists the circle in de first,
+  then uk, with pages and profiles; JSON-LD validates.
+- Tests: `portfolio-build` profile builds (targeted, `--maxWorkers=2`).

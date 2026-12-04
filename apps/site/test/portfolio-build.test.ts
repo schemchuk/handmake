@@ -670,8 +670,18 @@ describe('profile fixture builds', () => {
             );
           } else expect(page).toContain(`<span>${tenant.name}</span>`);
         }
+        // T85: the front page and /llms.txt say what the circle is, when and where.
+        const llms = await readFile(path.join(dist, 'llms.txt'), 'utf8');
+        expect(llms.startsWith(`# ${tenant.name}\n\n> Handarbeit\n`)).toBe(true);
+        expect(llms.indexOf('## Kreis (de)')).toBeLessThan(llms.indexOf('## Гурток (uk)'));
+        expect(llms).toContain(`- Wo: Landshut`);
+        expect(llms).toContain(`(${tenant.site!.baseUrl}/uk/kreis/)`);
+        expect(llms.includes('https://t.me/fixture')).toBe(configured);
         for (const lang of ['de', 'uk']) {
           const page = await html(dist, lang === 'de' ? '' : 'uk');
+          const intro = page.split('<div class="intro">')[1]!.split('</div>')[0]!;
+          expect(intro).toContain(lang === 'de' ? '<dd>Landshut</dd>' : '<dd>Ландсгут</dd>');
+          expect(intro).toContain(lang === 'de' ? 'href="/kreis/"' : 'href="/uk/kreis/"');
           const footer = page.split('<footer')[1]!;
           if (configured) {
             expect(footer.indexOf(lang === 'de' ? '>Instagram<' : '>Telegram<')).toBeLessThan(
@@ -685,11 +695,14 @@ describe('profile fixture builds', () => {
               /<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
             )![1]!;
             expect(json).not.toMatch(/[<>&]/);
+            const circle = tenant.site!.circle!.texts[lang]!;
             expect(JSON.parse(json)).toEqual({
               '@context': 'https://schema.org',
               '@type': 'Organization',
               name: tenant.name,
               url: tenant.site!.baseUrl,
+              description: circle.what,
+              location: { '@type': 'Place', name: circle.title, address: circle.where },
               sameAs: profiles.map(({ url }) => url),
             });
             expect(await html(dist, lang === 'de' ? 'works' : 'uk/works')).not.toContain(

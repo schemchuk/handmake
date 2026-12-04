@@ -6,7 +6,8 @@ import Stitch from '../../components/Stitch.astro';
 import { uiStrings } from '../../lib/i18n';
 import { langParam, mediaPath, pagePath, postPage } from '../../lib/paths';
 import { loadSiteData, postsIn } from '../../lib/site-data';
-import { excerpt } from '../../lib/text';
+import { formatMeeting } from '../../lib/schedule';
+import { excerpt, paragraphs } from '../../lib/text';
 
 export async function getStaticPaths() {
   const { tenant, site } = await loadSiteData();
@@ -27,12 +28,27 @@ const date = new Intl.DateTimeFormat(lang, {
   timeZone: data.tenant.meetingSchedule.timezone,
 });
 const alternates = Object.fromEntries(data.tenant.languages.map((code) => [code, pagePath(code, def)]));
+// T85: say on the front page what the circle is, when and where, from the
+// author's own /kreis/ texts, so people and answer engines see it at once.
+const circle = data.site.circle?.texts[lang];
 ---
 
-<Base lang={lang} title={data.tenant.name} alternates={alternates} current="home">
+<Base lang={lang} title={data.tenant.name} description={circle && excerpt(circle.what)} alternates={alternates} current="home">
   <div class="wrap">
     <section class="hero">
       <h1>{data.site.theme.wordmark ? <><span class="visually-hidden">{data.tenant.name}</span><span class="hand" aria-hidden="true"></span></> : data.tenant.name}</h1>
+      {circle && (
+        <div class="intro">
+          {paragraphs(circle.what).map((paragraph) => <p>{paragraph}</p>)}
+          <dl class="facts">
+            <dt>{ui.when}</dt>
+            <dd>{formatMeeting(data.tenant.meetingSchedule, lang)}</dd>
+            <dt>{ui.where}</dt>
+            <dd>{circle.where}</dd>
+          </dl>
+          <a href={pagePath(lang, def, 'kreis')}>{circle.title}</a>
+        </div>
+      )}
     </section>
     <Stitch />
     {latestShow && <section aria-label={ui.showsHeading}>
