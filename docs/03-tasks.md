@@ -3600,7 +3600,7 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
 - Tests: `portfolio-build` profile builds (targeted, `--maxWorkers=2`).
 
 ### T86 — Site: circle facts people ask AI about (`site`, `config`)
-- Status: in progress (2026-12-04).
+- Status: done (2026-12-04, PR #216, `3756a83`); live after the next Site run.
 - Owner: claude-code · Reviewer: none · Depends on: T85
 - Problem (2026-12-04): the AEO audit asked Perplexity 10 buyer questions; the circle was in
   none, and the site did not say it is free, has sewing machines, helps beginners from the
