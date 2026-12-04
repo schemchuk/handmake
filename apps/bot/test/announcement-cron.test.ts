@@ -215,6 +215,40 @@ describe('runAnnouncementCron', () => {
     expect(sentTexts(fx.calls)).toHaveLength(2);
   });
 
+  it('reminds on each meeting day when the circle meets twice a week (T84)', async () => {
+    const twoDays = parseTenantConfig(
+      TENANT_YAML.replace('  weekday: thursday\n', '  weekdays: [tuesday, thursday]\n').replace(
+        'reminder: { weekday: thursday,',
+        'reminder: { weekdays: [tuesday, thursday],',
+      ),
+    );
+    const db = await makeD1();
+    const drafts = createD1DraftStore(db);
+    const bot = new Bot<AppContext>('test-token');
+    mockTelegramApi(bot);
+    const run = (now: Date) =>
+      runAnnouncementCron(now, {
+        drafts,
+        translator: fakeTranslator('DE: '),
+        bot,
+        tenantConfigs: { load: async () => twoDays },
+        allowList: new Map([[AUTHOR, TENANT]]),
+        texts: botTexts,
+      });
+    // Tuesday 2026-10-27 10:05 Berlin, then that day's 18:05 announcement,
+    // then Thursday's reminder.
+    await run(new Date('2026-10-27T09:05:00.000Z'));
+    await run(ANNOUNCEMENT_TICK);
+    await run(REMINDER_TICK);
+
+    const texts = (await drafts.listByState(TENANT, 'ready')).map((d) => d.draft.texts['uk']);
+    expect(texts.sort()).toEqual([
+      'Анонс: зустріч у четвер, 29 жовтня о 14:00',
+      'Нагадування: сьогодні 27 жовтня о 14:00',
+      'Нагадування: сьогодні 29 жовтня о 14:00',
+    ]);
+  });
+
   it('creates nothing on ticks where no moment fired', async () => {
     await fx.run(new Date('2026-10-27T12:00:00.000Z'));
     expect(await fx.draftIds()).toHaveLength(0);

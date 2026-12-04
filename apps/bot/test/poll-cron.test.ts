@@ -249,7 +249,8 @@ it('selects Thursday meeting entries for Monday voting, excluding adjacent weeks
   const entries = createContestEntryStore(fx.db);
   const submitted = await entries.listSubmissions(tenant, '2026-11-02');
   expect(submitted[0]!.createdAt).toBe('2026-11-05T13:00:00.000Z');
-  expect(config.meetingSchedule).toMatchObject({ weekday: 'thursday', time: '14:00' });
+  expect(config.meetingSchedule.weekdays).toContain('thursday');
+  expect(config.meetingSchedule.time).toBe('14:00');
   expect(config.workOfWeek.opens).toEqual({ weekday: 'monday', time: '10:00' });
   for (const [tenantId, date] of [
     [tenant, '2026-11-01T22:59:59Z'],

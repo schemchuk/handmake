@@ -13,10 +13,19 @@ const weekdayIndex = {
   sunday: 7,
 } as const;
 
-/** "Jeden Donnerstag, 14:00 Uhr" / "Щотижня, четвер, о 14:00". */
+/**
+ * "Jeden Dienstag und Donnerstag, 14:00 Uhr" / "Щотижня, вівторок і четвер, о 14:00".
+ * Days are listed Monday first, whatever order the config gives (T84).
+ */
 export function formatMeeting(schedule: MeetingSchedule, lang: string): string {
   const ui = uiStrings(lang);
-  const day = new Date(Date.UTC(2024, 0, weekdayIndex[schedule.weekday]));
-  const weekday = new Intl.DateTimeFormat(lang, { weekday: 'long', timeZone: 'UTC' }).format(day);
-  return `${ui.every(weekday)}, ${ui.oClock(schedule.time)}`;
+  const names = [...schedule.weekdays]
+    .sort((a, b) => weekdayIndex[a] - weekdayIndex[b])
+    .map((weekday) =>
+      new Intl.DateTimeFormat(lang, { weekday: 'long', timeZone: 'UTC' }).format(
+        new Date(Date.UTC(2024, 0, weekdayIndex[weekday])),
+      ),
+    );
+  const days = new Intl.ListFormat(lang, { type: 'conjunction' }).format(names);
+  return `${ui.every(days)}, ${ui.oClock(schedule.time)}`;
 }

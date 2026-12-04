@@ -108,7 +108,7 @@ describe('parseTenantConfig', () => {
     expect(config.id).toBe('faden-und-stimmung');
     expect(config.languages).toEqual(['uk', 'de']);
     expect(config.meetingSchedule).toEqual({
-      weekday: 'thursday',
+      weekdays: ['thursday'],
       time: '14:00',
       timezone: 'Europe/Berlin',
     });
@@ -126,6 +126,36 @@ describe('parseTenantConfig', () => {
       'pinterest',
     ]);
     expect(config.offerings).toEqual([]);
+  });
+
+  it('reads one meeting day or several, always as weekdays (T84)', () => {
+    expect(parseTenantConfig(secondTenant).meetingSchedule.weekdays).toEqual(['tuesday']);
+    const several = secondTenant
+      .replace(
+        "  weekday: tuesday\n  time: '18:30'",
+        "  weekdays: [tuesday, thursday, tuesday]\n  time: '18:30'",
+      )
+      .replace(
+        '    reminder:\n      weekday: tuesday',
+        '    reminder:\n      weekdays: [tuesday, thursday]',
+      );
+    const config = parseTenantConfig(several);
+    expect(config.meetingSchedule).toEqual({
+      weekdays: ['tuesday', 'thursday'],
+      time: '18:30',
+      timezone: 'Europe/Berlin',
+    });
+    expect(config.announcements.schedule.reminder).toEqual({
+      weekdays: ['tuesday', 'thursday'],
+      time: '17:00',
+    });
+    const both = secondTenant.replace(
+      '  weekday: tuesday\n',
+      '  weekday: tuesday\n  weekdays: [thursday]\n',
+    );
+    expect(() => parseTenantConfig(both)).toThrowError(/exactly one of weekday or weekdays/);
+    const neither = secondTenant.replace("  weekday: tuesday\n  time: '18:30'", "  time: '18:30'");
+    expect(() => parseTenantConfig(neither)).toThrowError(/exactly one of weekday or weekdays/);
   });
 
   it('parses two independent tenants', () => {
