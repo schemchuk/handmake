@@ -32,7 +32,7 @@ async function fixture(now = tick, count = 2) {
   for (let i = 0; i < count; i++) {
     const entryId = newUlid();
     ids.push(entryId);
-    // The real tenant meets Thursday 14:00; voting opens the following Monday.
+    // The real tenant meets Tuesday and Thursday 14:00; voting opens the following Monday.
     const meeting = nextMeetingAfter(
       config.meetingSchedule,
       new Date(now.getTime() - 7 * 24 * 60 * 60_000),
@@ -244,11 +244,12 @@ it('limits the real source to ten submitted entries of the selected tenant and w
   expect(row!.draft.extras['entryRefs']).toEqual(fx.ids.slice(1, 11));
 });
 
-it('selects Thursday meeting entries for Monday voting, excluding adjacent weeks and other tenants', async () => {
+it("selects the week's meeting entries for Monday voting, excluding adjacent weeks and other tenants", async () => {
   const fx = await fixture();
   const entries = createContestEntryStore(fx.db);
   const submitted = await entries.listSubmissions(tenant, '2026-11-02');
-  expect(submitted[0]!.createdAt).toBe('2026-11-05T13:00:00.000Z');
+  // T84: the nearest meeting of that week is now Tuesday 2026-11-03.
+  expect(submitted[0]!.createdAt).toBe('2026-11-03T13:00:00.000Z');
   expect(config.meetingSchedule.weekdays).toContain('thursday');
   expect(config.meetingSchedule.time).toBe('14:00');
   expect(config.workOfWeek.opens).toEqual({ weekday: 'monday', time: '10:00' });

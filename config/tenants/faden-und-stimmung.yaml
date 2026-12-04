@@ -34,8 +34,9 @@ entryNamePolicy:
 contentStore:
   type: git-repo
 
+# T84: the circle meets Tuesday and Thursday (Volodymyr, 2026-12-04).
 meetingSchedule:
-  weekday: thursday
+  weekdays: [tuesday, thursday]
   time: '14:00'
   timezone: Europe/Berlin
 
@@ -57,8 +58,9 @@ announcements:
     announcement:
       weekday: tuesday
       time: '18:00'
+    # A reminder on each meeting day; the Tuesday announcement names Thursday.
     reminder:
-      weekday: thursday
+      weekdays: [tuesday, thursday]
       time: '10:00'
   templates:
     announcement: >-

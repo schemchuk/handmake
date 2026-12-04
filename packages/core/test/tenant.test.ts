@@ -108,7 +108,7 @@ describe('parseTenantConfig', () => {
     expect(config.id).toBe('faden-und-stimmung');
     expect(config.languages).toEqual(['uk', 'de']);
     expect(config.meetingSchedule).toEqual({
-      weekdays: ['thursday'],
+      weekdays: ['tuesday', 'thursday'],
       time: '14:00',
       timezone: 'Europe/Berlin',
     });
