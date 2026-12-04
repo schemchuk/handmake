@@ -33,7 +33,7 @@ const alternates = Object.fromEntries(
   <div class="wrap page">
     <div class="page-body">
       <h1>{texts.title}</h1>
-      {paragraphs(texts.what).map((paragraph) => <p class="lead">{paragraph}</p>)}
+      {paragraphs(texts.what).map((paragraph, index) => <p class={index === 0 ? 'lead' : undefined}>{paragraph}</p>)}
       <dl class="facts">
         <dt>{ui.when}</dt>
         <dd>{formatMeeting(data.tenant.meetingSchedule, lang)}</dd>
