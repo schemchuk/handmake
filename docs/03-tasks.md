@@ -3598,3 +3598,15 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
 - Acceptance: both front pages show the intro; `/llms.txt` lists the circle in de first,
   then uk, with pages and profiles; JSON-LD validates.
 - Tests: `portfolio-build` profile builds (targeted, `--maxWorkers=2`).
+
+### T86 — Site: circle facts people ask AI about (`site`, `config`)
+- Status: in progress (2026-12-04).
+- Owner: claude-code · Reviewer: none · Depends on: T85
+- Problem (2026-12-04): the AEO audit asked Perplexity 10 buyer questions; the circle was in
+  none, and the site did not say it is free, has sewing machines, helps beginners from the
+  first step or speaks Ukrainian.
+- Change: Volodymyr's facts in the /kreis/ texts (de, uk), written by Claude Code on his
+  instruction (no author review); the front page, meta description and /llms.txt reuse them.
+  Only the first paragraph keeps the large lead style.
+- Acceptance: /kreis/ and the front page show the three paragraphs in both languages.
+- Tests: core tenant schema, site-data (targeted).

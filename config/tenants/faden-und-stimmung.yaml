@@ -158,19 +158,26 @@ site:
   circle:
     # Public Telegram channel (confirmed by Volodymyr 2026-11-02).
     joinUrl: https://t.me/Faden_und_Stimmung
-    # DRAFT texts: the author confirms or rewrites them.
+    # Texts written by Claude Code on Volodymyr's instruction (2026-12-04, T86): free,
+    # sewing machines on site, beginners from the first step, German and Ukrainian.
     texts:
       de:
         title: Handarbeitskreis
-        what: >-
-          Ein offener Kreis für Handarbeit: Wir sticken, stricken und nähen zusammen, tauschen
-          Ideen aus und trinken Tee. Bring dein Projekt mit oder fang ein neues an.
+        what: |-
+          Ein offener Kreis für Handarbeit: Wir sticken, stricken und nähen zusammen, tauschen Ideen aus und trinken Tee. Bring dein Projekt mit oder fang ein neues an.
+
+          Alle sind willkommen, die Teilnahme ist kostenlos. Nähmaschinen sind vor Ort. Anfängerinnen und Anfängern helfen wir vom ersten Schritt an: an der Maschine Platz nehmen, den Faden einfädeln, die erste Naht. Danach nähen wir einfache Dinge und reparieren Kleidung.
+
+          Wir sprechen Deutsch, außerdem Ukrainisch. Fragen? Schreib uns auf Telegram oder Instagram.
         where: Niedermayerstr. 85, Landshut
       uk:
         title: Гурток рукоділля
-        what: >-
-          Відкритий гурток рукоділля: вишиваємо, в'яжемо і шиємо разом, ділимося ідеями та
-          п'ємо чай. Принось свій проєкт або почни новий.
+        what: |-
+          Відкритий гурток рукоділля: вишиваємо, в'яжемо і шиємо разом, ділимося ідеями та п'ємо чай. Принось свій проєкт або почни новий.
+
+          Приходити можуть усі, участь безкоштовна. Швейні машинки є на місці. Новачкам допомагаємо з першого кроку: як сісти за машинку, засилити нитку, прошити перший шов. Далі шиємо найпростіші речі й лагодимо одяг.
+
+          Говоримо німецькою, також українською. Є питання? Пиши нам у Telegram чи Instagram.
         where: Niedermayerstr. 85, Landshut
   # F35 (T50): public invite to the participants' discussion group (H16). With
   # it, /kreis/ links the group in both languages; without it no group block.
