@@ -10,7 +10,7 @@
   Site run done, live. AEO outreach: landshut.de event calendar series (Tue+Thu 14:00,
   2026-12-08..2027-12-31) submitted 2026-12-04, awaits city approval; Gründl Stricktreffen-Map
   submitted by Volodymyr by hand 2026-12-04 (hCaptcha blocks agents), awaits Gründl review.
-  Rerun the Perplexity prompts (aeo/prompts.md, outside the repo) in 2-4 weeks and compare.
+  Rerun the Perplexity prompts (~/Documents/handmake-aeo/prompts.md) in 2-4 weeks and compare.
 - **T85 done 2026-12-04** (PR #214, `e52479a`): front-page circle intro, JSON-LD description and
   location, `/llms.txt`. From an OpenAEO audit; audit files live outside the repo (they name
   other local groups).
