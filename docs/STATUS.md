@@ -7,7 +7,9 @@
   /kreis/ shows both days. The PDF presentation may still say Donnerstag only.
 - **T86 done 2026-12-04** (PR #216, `3756a83`): /kreis/ says free, sewing machines, beginners,
   German + Ukrainian (Claude-written on Volodymyr's instruction). Needs a Site run to go live.
-  AEO outreach next: landshut.de event calendar and Gründl Stricktreffen-Map forms.
+  Site run done, live. AEO outreach: landshut.de event calendar series (Tue+Thu 14:00,
+  2026-12-08..2027-12-31) submitted 2026-12-04, awaits city approval; Gründl Stricktreffen-Map
+  blocked by hCaptcha for agents, Volodymyr submits it by hand.
 - **T85 done 2026-12-04** (PR #214, `e52479a`): front-page circle intro, JSON-LD description and
   location, `/llms.txt`. From an OpenAEO audit; audit files live outside the repo (they name
   other local groups).
