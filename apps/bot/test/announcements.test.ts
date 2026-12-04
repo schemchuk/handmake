@@ -15,7 +15,13 @@ const BERLIN = 'Europe/Berlin';
 // The 2026 DST transitions around these fixtures: CEST (UTC+2) until
 // 2026-10-25 03:00, CET (UTC+1) from 2026-10-25 03:00; and in spring CET
 // until 2026-03-29 02:00, CEST from 03:00.
-const meeting: MeetingSchedule = { weekday: 'thursday', time: '14:00', timezone: BERLIN };
+const meeting: MeetingSchedule = { weekdays: ['thursday'], time: '14:00', timezone: BERLIN };
+// T84: the circle meets Tuesday and Thursday.
+const twoDays: MeetingSchedule = {
+  weekdays: ['tuesday', 'thursday'],
+  time: '14:00',
+  timezone: BERLIN,
+};
 
 describe('timeZoneOffsetMinutes', () => {
   it('reports CET in winter and CEST in summer', () => {
@@ -78,7 +84,39 @@ describe('latestOccurrenceInWindow', () => {
   });
 });
 
+describe('latestOccurrenceInWindow on several weekdays (T84)', () => {
+  const reminders = { weekdays: ['tuesday' as const, 'thursday' as const], time: '10:00' };
+
+  it('fires on each listed day and on no other', () => {
+    const window = 45 * 60 * 1000;
+    // Tuesday 2026-10-27 and Thursday 2026-10-29, 10:05 Berlin (CET).
+    expect(
+      latestOccurrenceInWindow(reminders, new Date('2026-10-27T09:05:00Z'), window, BERLIN),
+    ).toEqual(new Date('2026-10-27T09:00:00Z'));
+    expect(
+      latestOccurrenceInWindow(reminders, new Date('2026-10-29T09:05:00Z'), window, BERLIN),
+    ).toEqual(new Date('2026-10-29T09:00:00Z'));
+    // Wednesday: nothing.
+    expect(
+      latestOccurrenceInWindow(reminders, new Date('2026-10-28T09:05:00Z'), window, BERLIN),
+    ).toBeUndefined();
+  });
+});
+
 describe('nextMeetingAfter', () => {
+  it('picks the nearest of several meeting days (T84)', () => {
+    // Sunday → Tuesday; Tuesday reminder → that Tuesday; Tuesday 18:00 → Thursday.
+    expect(nextMeetingAfter(twoDays, new Date('2026-10-25T12:00:00Z'), BERLIN)).toEqual(
+      new Date('2026-10-27T13:00:00Z'),
+    );
+    expect(nextMeetingAfter(twoDays, new Date('2026-10-27T09:00:00Z'), BERLIN)).toEqual(
+      new Date('2026-10-27T13:00:00Z'),
+    );
+    expect(nextMeetingAfter(twoDays, new Date('2026-10-27T17:00:00Z'), BERLIN)).toEqual(
+      new Date('2026-10-29T13:00:00Z'),
+    );
+  });
+
   it('resolves an announcement on Tuesday to the Thursday meeting', () => {
     const tuesdayAnnouncement = new Date('2026-10-27T17:00:00.000Z');
     expect(nextMeetingAfter(meeting, tuesdayAnnouncement, BERLIN).toISOString()).toBe(

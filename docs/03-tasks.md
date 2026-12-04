@@ -3568,3 +3568,19 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
 - Acceptance: `pnpm audit --audit-level high` exits 0; lint, typecheck and tests pass;
   `wrangler dev` of the bot starts; the next daily audit on `main` is green.
 - Tests: the existing CI suite (`--maxWorkers=2` locally); no new tests.
+
+### T84 — Two meeting days a week (`core`, `bot`, `site`)
+- Status: in progress (2026-12-04).
+- Owner: claude-code · Reviewer: none · Depends on: none
+- Problem (2026-12-04): the circle now meets on Tuesday and Thursday, 14:00 (Volodymyr,
+  2026-12-04). `meetingSchedule` holds one `weekday`, so the site says "Jeden Donnerstag" and
+  the bot reminds only on Thursday.
+- Change: `meetingSchedule.weekdays` (a list; the old `weekday` still parses, so a running
+  Worker never rejects the YAML during the switch). `announcements.schedule.reminder` may
+  give `weekdays` too. `nextMeetingAfter` picks the nearest listed day; the site lists the
+  days ("Jeden Dienstag und Donnerstag, 14:00 Uhr"). The tenant YAML switches in a second
+  PR, after the bot with this code is deployed: reminders Tuesday and Thursday 10:00, the
+  announcement stays Tuesday 18:00 (it announces Thursday).
+- Acceptance: old and new YAML both parse to `weekdays`; a reminder fires on each listed
+  day and names that day's meeting; /kreis/ in de and uk shows both days.
+- Tests: core tenant schema, bot `announcements`, site `schedule` (targeted, `--maxWorkers=2`).

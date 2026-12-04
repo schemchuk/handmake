@@ -48,6 +48,44 @@ const weeklyMomentSchema = z.object({
 });
 
 /**
+ * T84: one weekday or a list of them. The single `weekday` form stays valid so
+ * a Worker that is not yet redeployed still reads a YAML in either form; both
+ * parse to `weekdays`.
+ */
+const weekdayFields = {
+  weekday: weekdaySchema.optional(),
+  weekdays: z.array(weekdaySchema).min(1).optional(),
+};
+
+type Weekday = z.infer<typeof weekdaySchema>;
+
+const exactlyOneWeekdayField = [
+  (value: { weekday?: Weekday; weekdays?: Weekday[] }) =>
+    (value.weekday === undefined) !== (value.weekdays === undefined),
+  { message: 'give exactly one of weekday or weekdays' },
+] as const;
+
+function toWeekdays<R extends { weekday?: Weekday; weekdays?: Weekday[] }>({
+  weekday,
+  weekdays,
+  ...rest
+}: R): Omit<R, 'weekday' | 'weekdays'> & { weekdays: Weekday[] } {
+  return { ...rest, weekdays: [...new Set(weekdays ?? [weekday!])] };
+}
+
+const meetingScheduleSchema = z
+  .object({ ...weekdayFields, time: timeSchema, timezone: timezoneSchema })
+  .strict()
+  .refine(...exactlyOneWeekdayField)
+  .transform(toWeekdays);
+
+const weeklyTimesSchema = z
+  .object({ ...weekdayFields, time: timeSchema })
+  .strict()
+  .refine(...exactlyOneWeekdayField)
+  .transform(toWeekdays);
+
+/**
  * F42 (T77): a channel that posts later than the others. `minutes` counts
  * from the first dispatch; `nextDayAt` is a wall time on the next local day
  * (tenant timezone). Absent = the channel goes out with the others. In
@@ -261,13 +299,7 @@ export const tenantConfigSchema = z
         type: z.enum(['git-repo']),
       })
       .strict(),
-    meetingSchedule: z
-      .object({
-        weekday: weekdaySchema,
-        time: timeSchema,
-        timezone: timezoneSchema,
-      })
-      .strict(),
+    meetingSchedule: meetingScheduleSchema,
     // Whether the poll runs is featureFlags.wotwPoll — a single switch.
     // Times use meetingSchedule.timezone.
     workOfWeek: z
@@ -285,7 +317,8 @@ export const tenantConfigSchema = z
         schedule: z
           .object({
             announcement: weeklyMomentSchema.strict(),
-            reminder: weeklyMomentSchema.strict(),
+            // T84: a reminder on every listed day, e.g. each meeting day.
+            reminder: weeklyTimesSchema,
           })
           .strict(),
         templates: z
@@ -425,6 +458,11 @@ export const tenantConfigSchema = z
 
 export type TenantConfig = z.infer<typeof tenantConfigSchema>;
 export type WeeklyMoment = z.infer<typeof weeklyMomentSchema>;
+/** A time on one or more weekdays (T84): the meeting days, the reminder days. */
+export interface WeeklyTimes {
+  weekdays: WeeklyMoment['weekday'][];
+  time: string;
+}
 /** The delay of an enabled channel, if it posts later than the others (T77). */
 export function channelDelay(config: TenantConfig, channel: string): ChannelDelay | undefined {
   const settings = (config.channels as Record<string, { delay?: ChannelDelay } | undefined>)[

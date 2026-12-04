@@ -1,4 +1,4 @@
-import type { MeetingSchedule, WeeklyMoment } from '@handmake/core';
+import type { MeetingSchedule, WeeklyMoment, WeeklyTimes } from '@handmake/core';
 
 /**
  * F18 schedule math and template rendering for the meeting announcement and
@@ -116,7 +116,13 @@ export function addDays(day: Date, days: number): Date {
   return new Date(day.getTime() + days * 24 * 60 * 60 * 1000);
 }
 
-function momentInstant(moment: WeeklyMoment, day: Date, timeZone: string): Date {
+/** T84: a moment on one weekday or on several. */
+function weekdayIndexes(moment: WeeklyMoment | WeeklyTimes): Set<number> {
+  const days = 'weekdays' in moment ? moment.weekdays : [moment.weekday];
+  return new Set(days.map((day) => weekdayIndex[day]));
+}
+
+function momentInstant(moment: { time: string }, day: Date, timeZone: string): Date {
   const [hours, minutes] = moment.time.split(':').map(Number);
   const wall = new Date(
     Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(), hours!, minutes!),
@@ -130,19 +136,20 @@ function momentInstant(moment: WeeklyMoment, day: Date, timeZone: string): Date 
  * local days spanned by [now - window, now] covers every candidate.
  */
 export function latestOccurrenceInWindow(
-  moment: WeeklyMoment,
+  moment: WeeklyMoment | WeeklyTimes,
   now: Date,
   windowMs: number,
   timeZone: string,
 ): Date | undefined {
   const start = new Date(now.getTime() - windowMs);
+  const wanted = weekdayIndexes(moment);
   let candidate: Date | undefined;
   for (
     let day = wallDay(start, timeZone);
     day.getTime() <= wallDay(now, timeZone).getTime();
     day = addDays(day, 1)
   ) {
-    if (day.getUTCDay() !== weekdayIndex[moment.weekday]) {
+    if (!wanted.has(day.getUTCDay())) {
       continue;
     }
     const instant = momentInstant(moment, day, timeZone);
@@ -158,17 +165,18 @@ export function latestOccurrenceInWindow(
 }
 
 /**
- * The next meeting strictly after `after`, per the tenant's meeting schedule.
+ * The next meeting strictly after `after`, per the tenant's meeting schedule
+ * (the nearest of its weekdays, T84).
  * A reminder fires on the meeting day before the meeting time, so the meeting
  * it refers to can be same-day; an announcement always refers to a future
  * one. Checks at most eight local days.
  */
 export function nextMeetingAfter(schedule: MeetingSchedule, after: Date, timeZone: string): Date {
-  const wanted = weekdayIndex[schedule.weekday];
+  const wanted = weekdayIndexes(schedule);
   const [hours, minutes] = schedule.time.split(':').map(Number);
   for (let i = 0; i <= 7; i++) {
     const day = addDays(wallDay(after, timeZone), i);
-    if (day.getUTCDay() !== wanted) {
+    if (!wanted.has(day.getUTCDay())) {
       continue;
     }
     const wall = new Date(
