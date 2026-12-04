@@ -3570,7 +3570,7 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
 - Tests: the existing CI suite (`--maxWorkers=2` locally); no new tests.
 
 ### T84 — Two meeting days a week (`core`, `bot`, `site`)
-- Status: code merged (PR #213, `2e44937`); waits for the bot deploy, then PR #215 (tenant YAML).
+- Status: done (2026-12-04): PR #213 (`2e44937`), Worker `9f1c147f`, tenant YAML PR #215 (`3a24fc5`).
 - Owner: claude-code · Reviewer: none · Depends on: none
 - Problem (2026-12-04): the circle now meets on Tuesday and Thursday, 14:00 (Volodymyr,
   2026-12-04). `meetingSchedule` holds one `weekday`, so the site says "Jeden Donnerstag" and

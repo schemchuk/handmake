@@ -1,12 +1,10 @@
 # STATUS
 
 - **Active agent:** none.
-- **T84 (2026-12-04): the circle meets Tuesday and Thursday 14:00.** Code merged (PR #213,
-  `2e44937`), **bot NOT deployed yet** (agent deploy was blocked by permissions): Volodymyr runs
-  `pnpm -C apps/bot run deploy` from clean `main`, records the Worker version here, then PR
-  #215 (tenant YAML `weekdays: [tuesday, thursday]`, reminders on both days) is merged. Never
-  merge #215 first: the old Worker rejects `weekdays`. The PDF presentation may still say
-  Donnerstag only.
+- **T84 done 2026-12-04:** the circle meets Tuesday and Thursday 14:00. Code PR #213
+  (`2e44937`), bot deployed by Volodymyr, Worker `9f1c147f`; tenant YAML PR #215 (`3a24fc5`):
+  reminders 10:00 on both days, Tuesday 18:00 announcement names Thursday. Site redeployed,
+  /kreis/ shows both days. The PDF presentation may still say Donnerstag only.
 - **T85 done 2026-12-04** (PR #214, `e52479a`): front-page circle intro, JSON-LD description and
   location, `/llms.txt`. From an OpenAEO audit; audit files live outside the repo (they name
   other local groups).
@@ -18,7 +16,7 @@
   `REEL_HANDOFF_BOT_URL`. T80a merged (PR #195), Worker `2a7c57cd`, migration 0028 applied.
   YouTube stays off: the tenant YAML has no `youtube` key.
 - **Branch:** `main`.
-- **Last commit:** `e52479a` feat(site): say what the circle is on the front page and in llms.txt (T85) (#214).
+- **Last commit:** `3a24fc5` feat(config): the circle meets Tuesday and Thursday (T84) (#215).
 - **T83 done 2026-12-02:** audit green again (manual daily-audit run on `main` passed); no bot deploy
   needed (dev tooling only).
 - **PR #199 merged 2026-11-27** (author Codex, reviewer Claude Code): tenant YAML `pinterest` with
