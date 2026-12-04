@@ -3570,7 +3570,7 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
 - Tests: the existing CI suite (`--maxWorkers=2` locally); no new tests.
 
 ### T84 — Two meeting days a week (`core`, `bot`, `site`)
-- Status: in progress (2026-12-04).
+- Status: code merged (PR #213, `2e44937`); waits for the bot deploy, then PR #215 (tenant YAML).
 - Owner: claude-code · Reviewer: none · Depends on: none
 - Problem (2026-12-04): the circle now meets on Tuesday and Thursday, 14:00 (Volodymyr,
   2026-12-04). `meetingSchedule` holds one `weekday`, so the site says "Jeden Donnerstag" and
@@ -3586,7 +3586,7 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
 - Tests: core tenant schema, bot `announcements`, site `schedule` (targeted, `--maxWorkers=2`).
 
 ### T85 — Site: say what the circle is, for people and answer engines (`site`)
-- Status: in progress (2026-12-04).
+- Status: done (2026-12-04, PR #214, `e52479a`).
 - Owner: claude-code · Reviewer: none · Depends on: none
 - Problem (2026-12-04): an AEO audit (OpenAEO method, site check) found the front page has
   ~880 characters of text and never says what the circle is, when or where; no `/llms.txt`.

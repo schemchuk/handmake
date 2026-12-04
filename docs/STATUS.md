@@ -1,6 +1,15 @@
 # STATUS
 
-- **Active agent:** none (T82 merged and deployed).
+- **Active agent:** none.
+- **T84 (2026-12-04): the circle meets Tuesday and Thursday 14:00.** Code merged (PR #213,
+  `2e44937`), **bot NOT deployed yet** (agent deploy was blocked by permissions): Volodymyr runs
+  `pnpm -C apps/bot run deploy` from clean `main`, records the Worker version here, then PR
+  #215 (tenant YAML `weekdays: [tuesday, thursday]`, reminders on both days) is merged. Never
+  merge #215 first: the old Worker rejects `weekdays`. The PDF presentation may still say
+  Donnerstag only.
+- **T85 done 2026-12-04** (PR #214, `e52479a`): front-page circle intro, JSON-LD description and
+  location, `/llms.txt`. From an OpenAEO audit; audit files live outside the repo (they name
+  other local groups).
 - **PR #203 deployed 2026-11-28** (`84ccbd1`), Worker `65e9eec9` (deployed by Volodymyr): a
   work keeps the author's own note in `extras.work.authorNote` (D1 only, never published).
 - **Current task:** T80b merged (PR #196, `118c071`, author Codex): the reel cleanup follows bot
@@ -9,7 +18,7 @@
   `REEL_HANDOFF_BOT_URL`. T80a merged (PR #195), Worker `2a7c57cd`, migration 0028 applied.
   YouTube stays off: the tenant YAML has no `youtube` key.
 - **Branch:** `main`.
-- **Last commit:** `e59e1a9` fix(deps): override cross-spawn and ws to patched versions (T83) (PR #209).
+- **Last commit:** `e52479a` feat(site): say what the circle is on the front page and in llms.txt (T85) (#214).
 - **T83 done 2026-12-02:** audit green again (manual daily-audit run on `main` passed); no bot deploy
   needed (dev tooling only).
 - **PR #199 merged 2026-11-27** (author Codex, reviewer Claude Code): tenant YAML `pinterest` with
