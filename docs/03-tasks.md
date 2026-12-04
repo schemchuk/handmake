@@ -3584,6 +3584,7 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
 - Acceptance: old and new YAML both parse to `weekdays`; a reminder fires on each listed
   day and names that day's meeting; /kreis/ in de and uk shows both days.
 - Tests: core tenant schema, bot `announcements`, site `schedule` (targeted, `--maxWorkers=2`).
+
 ### T85 — Site: say what the circle is, for people and answer engines (`site`)
 - Status: in progress (2026-12-04).
 - Owner: claude-code · Reviewer: none · Depends on: none
