@@ -27,11 +27,17 @@ const def = site.defaultLanguage;
 const profiles = site.profiles?.toSorted(
   (a, b) => Number(b.lead?.includes(lang) ?? false) - Number(a.lead?.includes(lang) ?? false),
 );
+// T85: with a circle, the organization also says what it is and where it meets.
+const circleTexts = site.circle?.texts[lang];
 const organization = site.profiles === undefined ? undefined : JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: tenant.name,
   url: site.baseUrl,
+  ...(circleTexts && {
+    description: circleTexts.what,
+    location: { '@type': 'Place', name: circleTexts.title, address: circleTexts.where },
+  }),
   sameAs: site.profiles.map(({ url }) => url),
 }).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
 const { colors, fonts } = site.theme;

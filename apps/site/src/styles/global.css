@@ -300,6 +300,17 @@ a {
 .hero {
   padding-block: clamp(2.5rem, 9vw, 7rem) clamp(1.5rem, 4vw, 2.5rem);
 }
+.hero .intro {
+  max-width: 38rem;
+  margin-top: 1.25rem;
+}
+.hero .intro p {
+  margin: 0 0 0.6em;
+  font-size: 1.15rem;
+}
+.hero .facts {
+  margin: 1.25rem 0 0.75rem;
+}
 .hero h1 {
   margin: 0;
   font-family: var(--font-display);
