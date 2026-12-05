@@ -13,6 +13,11 @@ updates:
     schedule:
       interval: 'weekly'
     open-pull-requests-limit: 5
+    # @types/node must match the Node major we run (.nvmrc = 22); a newer major
+    # breaks typecheck (PR #219: @types/node 26). Bump it together with .nvmrc.
+    ignore:
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       minor-and-patch:
         update-types: ['minor', 'patch']
