@@ -45,6 +45,12 @@ Legal prior art: `../coachHelp/docs/legal/` (Impressum, privacy policy, terms of
 
 ## Project git rules
 - Commit trailer `Agent: claude-code` or `Agent: codex`.
+- Branches and Dependabot (added 2026-12-05): Claude Code owns every merge, Dependabot's included.
+  GitHub deletes a branch when its PR merges; the agent deletes its local copy and pulls `main`.
+  At session start the agent checks `gh pr list`: a Dependabot PR the auto-merge workflow left
+  open (major update, GitHub Actions, red CI) is merged once CI is green, fixed, or closed with
+  the reason in a comment. Actions PRs touch `.github/workflows/`, so they need his OK first.
+  Only `main` and open PRs' branches may exist.
 - Bot deploy after merge (added 2026-11-05): when a merged PR changes `apps/bot` or `packages/`,
   the agent who merged deploys the bot from a clean `main` with `pnpm -C apps/bot run deploy` and
   records the Worker version in STATUS.md. If the PR adds D1 migrations or changes
