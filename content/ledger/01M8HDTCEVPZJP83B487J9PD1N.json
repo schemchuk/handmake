@@ -18,9 +18,11 @@
       "updatedAt": "2026-12-05T17:31:14.021Z"
     },
     "facebook": {
-      "status": "pending",
-      "remoteIds": [],
-      "updatedAt": "2026-12-05T17:30:42.209Z"
+      "status": "done",
+      "remoteIds": [
+        "1535779399608717_122119460397537792"
+      ],
+      "updatedAt": "2026-12-05T17:31:22.479Z"
     },
     "threads": {
       "status": "pending",
