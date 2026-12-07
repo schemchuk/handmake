@@ -3,9 +3,12 @@
   "postId": "01M8P9YAZACK583CACP8V9GGTG",
   "channels": {
     "telegram": {
-      "status": "pending",
-      "remoteIds": [],
-      "updatedAt": "2026-12-07T17:30:50.094Z"
+      "status": "done",
+      "remoteIds": [
+        212,
+        215
+      ],
+      "updatedAt": "2026-12-07T17:30:59.118Z"
     },
     "instagram": {
       "status": "pending",
