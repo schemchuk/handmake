@@ -32,9 +32,11 @@
       "updatedAt": "2026-12-08T20:17:11.904Z"
     },
     "pinterest": {
-      "status": "pending",
-      "remoteIds": [],
-      "updatedAt": "2026-12-08T18:30:51.796Z"
+      "status": "done",
+      "remoteIds": [
+        "271904896250451937"
+      ],
+      "updatedAt": "2026-12-09T08:02:13.865Z"
     }
   }
 }
