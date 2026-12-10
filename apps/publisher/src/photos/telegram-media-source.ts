@@ -4,6 +4,8 @@ export interface TelegramMediaSourceOptions {
   token: string;
   fetchImpl?: typeof fetch;
   apiBase?: string;
+  /** Base pause between retries of transient failures (doubles each attempt). */
+  retryDelayMs?: number;
 }
 
 interface GetFileResponse {
@@ -13,6 +15,7 @@ interface GetFileResponse {
 }
 
 const DEFAULT_API_BASE = 'https://api.telegram.org';
+const MAX_ATTEMPTS = 3;
 
 /**
  * Fetches the author's photos from Telegram by file_id (Bot API). Returns
@@ -24,11 +27,28 @@ export class TelegramMediaSource implements MediaSource {
   readonly #token: string;
   readonly #fetch: typeof fetch;
   readonly #apiBase: string;
+  readonly #retryDelayMs: number;
 
-  constructor({ token, fetchImpl, apiBase }: TelegramMediaSourceOptions) {
+  constructor({ token, fetchImpl, apiBase, retryDelayMs }: TelegramMediaSourceOptions) {
     this.#token = token;
     this.#fetch = fetchImpl ?? fetch;
     this.#apiBase = apiBase ?? DEFAULT_API_BASE;
+    this.#retryDelayMs = retryDelayMs ?? 1000;
+  }
+
+  /** Retries network errors and 429/5xx responses; other statuses return as-is. */
+  async #fetchWithRetry(input: string | URL, init?: RequestInit): Promise<Response> {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        const response = await this.#fetch(input, init);
+        const transient = response.status === 429 || response.status >= 500;
+        if (!transient || attempt >= MAX_ATTEMPTS) return response;
+        await response.body?.cancel();
+      } catch (cause) {
+        if (attempt >= MAX_ATTEMPTS) throw cause;
+      }
+      await new Promise((resolve) => setTimeout(resolve, this.#retryDelayMs * 2 ** (attempt - 1)));
+    }
   }
 
   async fetchPhoto(ref: string): Promise<Uint8Array> {
@@ -39,7 +59,7 @@ export class TelegramMediaSource implements MediaSource {
   async fetchMedia(ref: string, maxBytes = Infinity): Promise<Uint8Array> {
     const filePath = await this.#resolveFilePath(ref);
     const url = `${this.#apiBase}/file/bot${this.#token}/${filePath}`;
-    const response = await this.#fetch(url, { redirect: 'follow' });
+    const response = await this.#fetchWithRetry(url, { redirect: 'follow' });
     if (!response.ok) {
       throw new Error(
         `Telegram file download failed: HTTP ${response.status} for file "${filePath}"`,
@@ -71,7 +91,7 @@ export class TelegramMediaSource implements MediaSource {
     url.searchParams.set('file_id', fileId);
     let response: Response;
     try {
-      response = await this.#fetch(url);
+      response = await this.#fetchWithRetry(url);
     } catch (cause) {
       throw new Error(`Telegram getFile request failed: ${(cause as Error).message}`);
     }
