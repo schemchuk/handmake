@@ -117,12 +117,14 @@ describe('parseTenantConfig', () => {
       joinUrl: 'https://t.me/Faden_und_Stimmung',
     });
     expect(config.channels.facebook).toEqual({ language: 'de' });
+    expect(config.channels.youtube).toEqual({ language: 'de' });
     expect(config.channels.threads).toEqual({ language: 'de', delay: { minutes: 90 } });
     expect(Object.keys(config.channels)).toEqual([
       'telegram',
       'instagram',
       'facebook',
       'threads',
+      'youtube',
       'pinterest',
     ]);
     expect(config.offerings).toEqual([]);

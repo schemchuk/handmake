@@ -28,6 +28,11 @@ channels:
     boardId: PINTEREST_BOARD_ID
     delay: { nextDayAt: '09:00' }
     sandbox: true
+  # T78: Shorts for works with a video, live runs only. Last on
+  # purpose: a YouTube failure never blocks the other channels. Enabled
+  # 2026-12-10 as a live test (unaudited API project, see docs/STATUS.md).
+  youtube:
+    language: de
 
 entryNamePolicy:
   telegram: true
