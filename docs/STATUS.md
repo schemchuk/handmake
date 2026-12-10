@@ -27,6 +27,9 @@
   needed (dev tooling only).
 - **PR #199 merged 2026-11-27** (author Codex, reviewer Claude Code): tenant YAML `pinterest` with
   `sandbox: true`; no bot deploy needed (the Worker reads the YAML from GitHub, 5 min cache).
+- **YouTube enabled 2026-12-10** (PR #224, `4859d9e`), Worker `350af639` (deployed by Claude Code after
+  the first live run skipped YouTube: the Worker bundles the tenant YAML). First test = the next work
+  with a video; if YouTube keeps it private the adapter fails with «needs the YouTube audit».
 - **T81 deployed 2026-11-23** (PR #197, `7283de7`), Worker `d7542c5c` (deployed by Volodymyr).
 - **T79 deployed 2026-11-24** (PR #198, `0bd493e`), Worker `6a70b2e7` (deployed by Volodymyr).
 - **T82 deployed 2026-11-27** (PR #200, `af42d09`, author Codex), Worker `71098310`: new works
