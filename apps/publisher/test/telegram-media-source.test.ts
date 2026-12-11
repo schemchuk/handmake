@@ -95,22 +95,27 @@ it('retries a transient network failure and then succeeds', async () => {
   const fetchImpl = (async (input: Parameters<typeof fetch>[0]) => {
     const url = String(input);
     if (url.includes('/getFile')) {
-      if (++getFileCalls < 3) throw new TypeError('fetch failed');
+      if (++getFileCalls < 5) throw new TypeError('fetch failed');
       return okGetFile('photos/a.jpg');
     }
     return new Response(new Uint8Array([1, 2, 3]));
   }) as typeof fetch;
   const source = new TelegramMediaSource({ token: TOKEN, fetchImpl, retryDelayMs: 0 });
   expect([...(await source.fetchPhoto('X'))]).toEqual([1, 2, 3]);
-  expect(getFileCalls).toBe(3);
+  expect(getFileCalls).toBe(5);
 });
 
-it('gives up after three failed attempts', async () => {
+it('gives up after five failed attempts', async () => {
+  let calls = 0;
   const fetchImpl = (async () => {
-    throw new TypeError('fetch failed');
+    calls++;
+    throw new TypeError('fetch failed', { cause: { code: 'ECONNRESET' } });
   }) as typeof fetch;
   const source = new TelegramMediaSource({ token: TOKEN, fetchImpl, retryDelayMs: 0 });
-  await expect(source.fetchPhoto('X')).rejects.toThrow(/getFile request failed: fetch failed/);
+  await expect(source.fetchPhoto('X')).rejects.toThrow(
+    /getFile request failed: fetch failed \(ECONNRESET\)/,
+  );
+  expect(calls).toBe(5);
 });
 
 it.each([true, false])('bounds video downloads with content-length=%s', async (declared) => {

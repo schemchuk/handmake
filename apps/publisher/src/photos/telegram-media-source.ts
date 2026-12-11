@@ -15,7 +15,8 @@ interface GetFileResponse {
 }
 
 const DEFAULT_API_BASE = 'https://api.telegram.org';
-const MAX_ATTEMPTS = 3;
+/** Pauses 1+2+4+8 s: rides out a network blip of up to ~15 s, then fails with the cause. */
+const MAX_ATTEMPTS = 5;
 
 /**
  * Fetches the author's photos from Telegram by file_id (Bot API). Returns
@@ -93,7 +94,7 @@ export class TelegramMediaSource implements MediaSource {
     try {
       response = await this.#fetchWithRetry(url);
     } catch (cause) {
-      throw new Error(`Telegram getFile request failed: ${(cause as Error).message}`);
+      throw new Error(`Telegram getFile request failed: ${describeFetchError(cause)}`);
     }
     if (!response.ok) {
       throw new Error(`Telegram getFile failed: HTTP ${response.status}`);
@@ -113,4 +114,11 @@ export class TelegramMediaSource implements MediaSource {
     }
     return filePath;
   }
+}
+
+/** `fetch failed` hides the real reason in `cause` (ECONNRESET, ETIMEDOUT, ENOTFOUND...). */
+function describeFetchError(error: unknown): string {
+  const message = (error as Error).message;
+  const code = ((error as { cause?: { code?: unknown } }).cause?.code ?? '') as unknown;
+  return typeof code === 'string' && code ? `${message} (${code})` : message;
 }
