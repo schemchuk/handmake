@@ -20,7 +20,7 @@
   hand-offs; units reinstalled in `~/.config/systemd/user/`, first run 2026-11-23 12:43 EET set
   the baseline `last`, trashed nothing. `cleanup.env` holds `REEL_HANDOFF_SECRET` and
   `REEL_HANDOFF_BOT_URL`. T80a merged (PR #195), Worker `2a7c57cd`, migration 0028 applied.
-  YouTube stays off: the tenant YAML has no `youtube` key.
+  YouTube is on since 2026-12-10 (see below).
 - **Branch:** `main`.
 - **Last commit:** `3756a83` feat(site): say the circle is free, has sewing machines, helps beginners (T86) (#216).
 - **T83 done 2026-12-02:** audit green again (manual daily-audit run on `main` passed); no bot deploy
@@ -28,8 +28,12 @@
 - **PR #199 merged 2026-11-27** (author Codex, reviewer Claude Code): tenant YAML `pinterest` with
   `sandbox: true`; no bot deploy needed (the Worker reads the YAML from GitHub, 5 min cache).
 - **YouTube enabled 2026-12-10** (PR #224, `4859d9e`), Worker `350af639` (deployed by Claude Code after
-  the first live run skipped YouTube: the Worker bundles the tenant YAML). First test = the next work
-  with a video; if YouTube keeps it private the adapter fails with «needs the YouTube audit».
+  the first live run skipped YouTube: the Worker bundles the tenant YAML). **First live upload
+  2026-12-12** (run 49004143019, work `01M9A93S…`, video `BiG8ZWyJzy4`): public, no audit needed
+  (checked without login: oembed 200, not private, not unlisted). Google's docs no longer force
+  private uploads from unverified API projects. A work's channel list is fixed when the draft is
+  approved, so drafts approved before 2026-12-10 had no YouTube (`01M98NCA…` went out without it;
+  `01M9A93S…` got `youtube` by a data edit of its `extras`); every new draft has it.
 - **T81 deployed 2026-11-23** (PR #197, `7283de7`), Worker `d7542c5c` (deployed by Volodymyr).
 - **T79 deployed 2026-11-24** (PR #198, `0bd493e`), Worker `6a70b2e7` (deployed by Volodymyr).
 - **T82 deployed 2026-11-27** (PR #200, `af42d09`, author Codex), Worker `71098310`: new works
@@ -37,12 +41,8 @@
 - **Next step:** check the first sandbox Pin: the next published work queues Pinterest for 09:00
   the next morning (sandbox API, sandbox board). Verify it via the API, watch for a rejected
   fadenundstimmung.de link; then the demo video and Standard access (H20 rest).
-  YouTube: wait for the audit reply, then `youtube: { language: de }` in the tenant YAML.
-- **Blocked on:** YouTube go-live: API audit submitted 2026-11-24 09:26 EET ("Your email has been
-  sent", no case number shown). Branding re-verified and published 2026-11-24 08:37 EET (consent
-  screen shows the privacy links). Form: individual, 1 project (254229190666), use case Video
-  Uploading, videos.insert only, 1600 units/day, default quota; evidence 1-4 PNGs plus
-  architecture-diagram.png, user-flow-diagram.png, youtube-upload-script.pdf, all in Volodymyr's
+- **Blocked on:** nothing for YouTube. The API audit form (submitted 2026-11-24 09:26 EET, project
+  254229190666) is no longer needed; leave it or withdraw it, Volodymyr's choice. Evidence files stay in
   `~/Downloads/youtube-audit/`. H21 done: PR #194 (`6ecc3d2`).
 - **H20 progress (2026-11-27):** Trial access approved 2026-11-26. Redirect URI
   `http://localhost:8085/` added; OAuth done by a one-off local script (not committed), code
