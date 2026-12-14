@@ -46,6 +46,10 @@
 - **T79 deployed 2026-11-24** (PR #198, `0bd493e`), Worker `6a70b2e7` (deployed by Volodymyr).
 - **T82 deployed 2026-11-27** (PR #200, `af42d09`, author Codex), Worker `71098310`: new works
   default to «Повідомлення в канали: так».
+- **Pinterest paused 2026-12-14** (PR #235 `pinterest.paused` schema + skip, bot Worker `e2078fad`;
+  PR #236 `paused: true`): the sandbox refresh token got HTTP 401, publish runs failed 08:00/10:00/
+  12:15 UTC on the Pinterest follow-up of `01M9J8GW…` (3rd attempt, the bot gives up next). New
+  works skip Pinterest (reason `paused`). Unpause with the production OAuth.
 - **Next step (H20):** Standard access. Trial pins are sandbox-only (the public profile is empty),
   so the footer link is hidden (PR #233, site deployed 2026-12-14). Volodymyr records the demo
   video and submits the form per `docs/pinterest-standard-access.md` (helper PR #234).
