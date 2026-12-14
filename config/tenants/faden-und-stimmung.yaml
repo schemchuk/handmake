@@ -142,8 +142,10 @@ site:
       lead: [uk]
     - network: youtube
       url: https://www.youtube.com/@FadenundStimmung
-    - network: pinterest
-      url: https://www.pinterest.com/fadenundstimmung/
+    # Pinterest is hidden until Standard access: sandbox pins are visible
+    # only to the owner, so visitors land on an empty profile.
+    # - network: pinterest
+    #   url: https://www.pinterest.com/fadenundstimmung/
   baseUrl: https://fadenundstimmung.de
   defaultLanguage: de
   newsletter:
