@@ -48,8 +48,9 @@
   default to «Повідомлення в канали: так».
 - **Next step (H20):** Standard access. Trial pins are sandbox-only (the public profile is empty),
   so the footer link is hidden (PR #233, site deployed 2026-12-14). Volodymyr records the demo
-  video and submits the form per `docs/pinterest-standard-access.md` (helper PR #234); after
-  approval Claude Code does section 3 there (production token, `sandbox: false`, link back).
+  video and submits the form per `docs/pinterest-standard-access.md` (helper PR #234).
+  **Submitted 2026-12-14 12:43 EET** (demo `~/Videos/pinterest-standard-demo.mp4`), status
+  "Upgrade to Standard access pending"; the answer comes by email. After approval Claude Code does section 3 there (production token, `sandbox: false`, link back).
 - **Blocked on:** nothing for YouTube. The API audit form (submitted 2026-11-24 09:26 EET, project
   254229190666) is no longer needed; leave it or withdraw it, Volodymyr's choice. Evidence files stay in
   `~/Downloads/youtube-audit/`. H21 done: PR #194 (`6ecc3d2`).
