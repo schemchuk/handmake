@@ -39,9 +39,10 @@
       "updatedAt": "2026-12-13T17:31:42.411Z"
     },
     "pinterest": {
-      "status": "pending",
+      "status": "failed",
       "remoteIds": [],
-      "updatedAt": "2026-12-13T17:30:57.415Z"
+      "error": "Pinterest token refresh failed (HTTP 401): The authorization grant is invalid",
+      "updatedAt": "2026-12-14T08:00:43.058Z"
     }
   }
 }
