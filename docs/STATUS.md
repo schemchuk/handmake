@@ -1,6 +1,9 @@
 # STATUS
 
 - **Active agent:** none.
+- **Circle crafts fixed 2026-12-14** (PR #232, `5e9cf8d`, site deployed): /kreis/ says sewing on
+  machines and crochet (not embroidery/knitting). Pinterest tidied by hand the same day: personal
+  @larisash11 back to "Лариса Шемчук" without website; @fadenundstimmung About + Imprint + board text.
 - **Audit green again 2026-12-14:** css-what override ^8.1.0 (PR #230, `6fe3e81`; svgo 4.1.0 still asks
   ^7, drop the override when it takes 8). Manual audit run 49231918753 passed. PR #231 (workflow:
   moderate findings no longer kill the step silently) merged with Volodymyr's OK (`eb56b52`).
