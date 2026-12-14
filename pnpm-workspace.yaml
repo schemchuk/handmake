@@ -14,6 +14,7 @@ overrides:
   minimatch@10: ^11.0.1
   cross-spawn@7: ^7.1.0
   ws@8: ^8.23.0
+  css-what@7: ^8.1.0
 # Temporary audit exceptions (Volodymyr's OK 2026-11-18). Remove each once a patched version exists.
 auditConfig:
   ignoreGhsas:
