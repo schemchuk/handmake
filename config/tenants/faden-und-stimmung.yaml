@@ -142,6 +142,8 @@ site:
       lead: [uk]
     - network: youtube
       url: https://www.youtube.com/@FadenundStimmung
+    - network: pinterest
+      url: https://www.pinterest.com/fadenundstimmung/
   baseUrl: https://fadenundstimmung.de
   defaultLanguage: de
   newsletter:
