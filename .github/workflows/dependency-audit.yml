@@ -43,7 +43,9 @@ jobs:
               --data-urlencode "chat_id=${OPERATOR_CHAT_ID}" \
               --data-urlencode "text=$1" > /dev/null || echo "Telegram notification failed" >&2
           }
-          report=$(pnpm audit --json 2>/dev/null)
+          # pnpm audit exits 1 on any finding, even moderate; the step runs under bash -e,
+          # so keep going and judge the JSON below (critical/high only).
+          report=$(pnpm audit --json 2>/dev/null || true)
           if ! counts=$(jq -er '.metadata.vulnerabilities | "\(.critical) \(.high)"' <<<"$report" 2>/dev/null); then
             notify "Щоденний аудит залежностей не вдався (немає звіту): ${RUN_URL}"
             exit 1
