@@ -1,6 +1,9 @@
 # STATUS
 
 - **Active agent:** none.
+- **Audit green again 2026-12-14:** css-what override ^8.1.0 (PR #230, `6fe3e81`; svgo 4.1.0 still asks
+  ^7, drop the override when it takes 8). Manual audit run 49231918753 passed. PR #231 (workflow:
+  moderate findings no longer kill the step silently) is open, waits for Volodymyr's OK.
 - **Pinterest in the site footer 2026-12-14** (PR #229, `db1a75b`): the footer and JSON-LD `sameAs`
   link https://www.pinterest.com/fadenundstimmung/. Site run 49230193804 deployed it, live checked.
 - **T84 done 2026-12-04:** the circle meets Tuesday and Thursday 14:00. Code PR #213
