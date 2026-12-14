@@ -1,6 +1,8 @@
 # STATUS
 
 - **Active agent:** none.
+- **Pinterest in the site footer 2026-12-14** (PR #229, `db1a75b`): the footer and JSON-LD `sameAs`
+  link https://www.pinterest.com/fadenundstimmung/. Site run 49230193804 deployed it, live checked.
 - **T84 done 2026-12-04:** the circle meets Tuesday and Thursday 14:00. Code PR #213
   (`2e44937`), bot deployed by Volodymyr, Worker `9f1c147f`; tenant YAML PR #215 (`3a24fc5`):
   reminders 10:00 on both days, Tuesday 18:00 announcement names Thursday. Site redeployed,
