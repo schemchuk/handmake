@@ -20,7 +20,13 @@ const workChannelSecrets: Record<string, readonly string[]> = {
 
 export interface SkippedChannel {
   channel: string;
-  reason: 'no video' | 'secrets missing' | 'not in the first run' | 'site excluded' | 'live only';
+  reason:
+    | 'no video'
+    | 'secrets missing'
+    | 'not in the first run'
+    | 'site excluded'
+    | 'live only'
+    | 'paused';
 }
 
 /** Validate before media fetches/writes; announcements are transient Post projections, not blog posts. */
@@ -96,6 +102,7 @@ export async function prepareWorkPublication(
         return ledger.channels[channel] ? [] : [{ channel, reason: 'not in the first run' }];
       if (videoOnly(channel) && !work.video) return [{ channel, reason: 'no video' }];
       if (channel === 'pinterest') {
+        if (tenant.channels.pinterest?.paused) return [{ channel, reason: 'paused' }];
         if (work.siteExcluded) return [{ channel, reason: 'site excluded' }];
         if (env['GITHUB_ACTIONS'] === 'true' && !env['SECRETS_WRITE_TOKEN']?.trim())
           return [{ channel, reason: 'secrets missing' }];

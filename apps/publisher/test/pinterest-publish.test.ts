@@ -158,6 +158,26 @@ it.each(['image', 'video'])(
   },
 );
 
+it('skips while paused and omits the ledger channel and follow-up signal', async () => {
+  const file = path.join(root, 'config/tenants', `${tenantId}.yaml`);
+  const raw = await readFile(file, 'utf8');
+  await writeFile(
+    file,
+    raw.replace(
+      "delay: { nextDayAt: '09:00' }\n",
+      "delay: { nextDayAt: '09:00' }\n    paused: true\n",
+    ),
+  );
+  const initial = await run([]);
+  expect(initial.post.channels).toEqual([]);
+  expect(initial.ledger.channels).toEqual({});
+  expect(callback.send.mock.lastCall?.[0]).not.toHaveProperty('pinterestPendingSince');
+  expect(logger.mock.calls.filter(([line]) => line.includes('pinterest:'))).toEqual([
+    ['channel pinterest: skipped (paused)'],
+  ]);
+  expect(fetchImpl).not.toHaveBeenCalled();
+});
+
 it('skips without a required secret and omits the ledger channel and follow-up signal', async () => {
   const initial = await run([], { ...secrets, PINTEREST_BOARD_ID: '' });
   expect(initial.post.channels).toEqual([]);
