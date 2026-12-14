@@ -42,7 +42,7 @@
       "status": "failed",
       "remoteIds": [],
       "error": "Pinterest token refresh failed (HTTP 401): The authorization grant is invalid",
-      "updatedAt": "2026-12-14T10:00:51.378Z"
+      "updatedAt": "2026-12-14T12:15:43.058Z"
     }
   }
 }
