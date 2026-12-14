@@ -46,9 +46,10 @@
 - **T79 deployed 2026-11-24** (PR #198, `0bd493e`), Worker `6a70b2e7` (deployed by Volodymyr).
 - **T82 deployed 2026-11-27** (PR #200, `af42d09`, author Codex), Worker `71098310`: new works
   default to «Повідомлення в канали: так».
-- **Next step:** check the first sandbox Pin: the next published work queues Pinterest for 09:00
-  the next morning (sandbox API, sandbox board). Verify it via the API, watch for a rejected
-  fadenundstimmung.de link; then the demo video and Standard access (H20 rest).
+- **Next step (H20):** Standard access. Trial pins are sandbox-only (the public profile is empty),
+  so the footer link is hidden (PR #233, site deployed 2026-12-14). Volodymyr records the demo
+  video and submits the form per `docs/pinterest-standard-access.md` (helper PR #234); after
+  approval Claude Code does section 3 there (production token, `sandbox: false`, link back).
 - **Blocked on:** nothing for YouTube. The API audit form (submitted 2026-11-24 09:26 EET, project
   254229190666) is no longer needed; leave it or withdraw it, Volodymyr's choice. Evidence files stay in
   `~/Downloads/youtube-audit/`. H21 done: PR #194 (`6ecc3d2`).
