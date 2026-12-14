@@ -140,6 +140,9 @@ export const channelsSchema = z
         boardId: z.literal('PINTEREST_BOARD_ID'),
         delay: z.object({ nextDayAt: timeSchema }).strict(),
         sandbox: z.boolean().optional(),
+        // Skips Pinterest for new works without removing the channel, so works
+        // already approved with it still publish everywhere else.
+        paused: z.boolean().optional(),
       })
       .strict()
       .optional(),
