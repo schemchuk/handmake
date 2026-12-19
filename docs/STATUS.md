@@ -1,6 +1,10 @@
 # STATUS
 
 - **Active agent:** none.
+- **T87 done 2026-12-19** (PR #238, `2e09665`): reel units cap RAM and swap. Watch: `MemoryMax=3G`,
+  `MemorySwapMax=256M`, `OOMPolicy=continue`, `TimeoutStopSec=10min`; cleanup: 256M/64M,
+  `TimeoutStartSec=4min`. Installed in `~/.config/systemd/user/`, reloaded, watcher restarted.
+  Watcher stays ~35 MB (ffmpeg is a child, peak 0.9 GB, exits). `brain-handmake` lives in the brain repo.
 - **Circle crafts fixed 2026-12-14** (PR #232, `5e9cf8d`, site deployed): /kreis/ says sewing on
   machines and crochet (not embroidery/knitting). Pinterest tidied by hand the same day: personal
   @larisash11 back to "Лариса Шемчук" without website; @fadenundstimmung About + Imprint + board text.
@@ -30,7 +34,7 @@
   `REEL_HANDOFF_BOT_URL`. T80a merged (PR #195), Worker `2a7c57cd`, migration 0028 applied.
   YouTube is on since 2026-12-10 (see below).
 - **Branch:** `main`.
-- **Last commit:** `3756a83` feat(site): say the circle is free, has sewing machines, helps beginners (T86) (#216).
+- **Last commit:** `2e09665` feat(reel): cap memory and swap of the reel units (T87) (#238).
 - **T83 done 2026-12-02:** audit green again (manual daily-audit run on `main` passed); no bot deploy
   needed (dev tooling only).
 - **PR #199 merged 2026-11-27** (author Codex, reviewer Claude Code): tenant YAML `pinterest` with

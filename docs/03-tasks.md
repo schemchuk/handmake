@@ -3612,7 +3612,7 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
 - Tests: core tenant schema, site-data (targeted).
 
 ### T87 — Reel units: cap memory and swap (`reel`, `ops`)
-- Status: in progress (2026-12-19).
+- Status: done (2026-12-19, PR #238, `2e09665`); units installed and restarted.
 - Owner: claude-code · Reviewer: none · Depends on: none
 - Problem (2026-12-19, his word): the PC had 14 of 15 GB swap full; Hivewood's bot kept a
   model in its own process (Hivewood T74). Check every long-lived handmake process on the PC
