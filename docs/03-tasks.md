@@ -3610,3 +3610,24 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
   Only the first paragraph keeps the large lead style.
 - Acceptance: /kreis/ and the front page show the three paragraphs in both languages.
 - Tests: core tenant schema, site-data (targeted).
+
+### T87 — Reel units: cap memory and swap (`reel`, `ops`)
+- Status: in progress (2026-12-19).
+- Owner: claude-code · Reviewer: none · Depends on: none
+- Problem (2026-12-19, his word): the PC had 14 of 15 GB swap full; Hivewood's bot kept a
+  model in its own process (Hivewood T74). Check every long-lived handmake process on the PC
+  for the same, and cap memory and swap of every handmake unit.
+- Finding: `handmake-reel-watch` already runs ffmpeg/ffprobe as child processes; its own
+  memory stays flat (node RSS 82 MB idle, 85 MB after a reel; cgroup anon 33 MB; ffmpeg
+  peaked 0.9 GB and exited). Its per-file state is pruned when files leave the folder. Units
+  had no `MemorySwapMax`, the cleanup unit no limits at all, and the watcher's default
+  `OOMPolicy=stop` restarted the whole unit when the kernel killed ffmpeg at the cap.
+  `brain-handmake` belongs to the brain repo (`~/.local/share/brain/deploy/`), not here.
+- Change: watch unit `MemorySwapMax=256M`, `OOMPolicy=continue`, `TimeoutStopSec=10min`
+  (was infinity; `KillMode=mixed` kept so a stop finishes the current reel); cleanup unit
+  `MemoryMax=256M`, `MemorySwapMax=64M`, `TimeoutStartSec=4min`. README install sections.
+- Acceptance: a render over the cap is killed, the watcher writes the error file and keeps
+  its PID; a stop or a kill of the watcher leaves no ffmpeg; installed units match the repo.
+- Tests: `apps/reel/test/units.test.ts` (limits present, no detached start); manual systemd
+  checks in the PR.
+
