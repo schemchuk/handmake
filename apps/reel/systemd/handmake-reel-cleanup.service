@@ -8,3 +8,7 @@ WorkingDirectory=%h/VS_Code_projects/handmake
 ExecStart=/usr/bin/node apps/reel/src/cleanup.ts --inbox "%h/Desktop/Ролики" --reels "%h/Desktop/Готові рілси"
 Nice=19
 IOSchedulingClass=idle
+# Memory (T87): a run peaks near 45 MB. A run that hangs is killed before the next tick.
+MemoryMax=256M
+MemorySwapMax=64M
+TimeoutStartSec=4min

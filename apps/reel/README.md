@@ -87,6 +87,14 @@ systemctl --user restart handmake-reel-watch
 journalctl --user -u handmake-reel-watch
 ```
 
+The unit caps memory (T87): `MemoryMax=3G` and `MemorySwapMax=256M`. The watcher itself
+stays near 35 MB; each ffmpeg run is a child process (about 0.9 GB at its peak on a 1080p
+phone video) that exits and gives its memory back. A render that hits the cap is killed
+by the kernel, the watcher writes the error file below and keeps running
+(`OOMPolicy=continue`). On stop, the watcher finishes the current reel (up to 10 minutes)
+and then everything left in the unit is killed. After editing a unit, copy it again and
+run `systemctl --user daemon-reload` and `systemctl --user restart handmake-reel-watch`.
+
 If the input cannot be read by `ffprobe`, the watcher retries on later scans and
 records the failure only after the source has stayed unchanged and closed for ten
 minutes. Without `fuser`, it can only check that the source stays unchanged.
@@ -128,6 +136,9 @@ systemctl --user daemon-reload
 systemctl --user enable --now handmake-reel-cleanup.timer
 journalctl --user -u handmake-reel-cleanup.service
 ```
+
+A run peaks near 45 MB; the unit caps it at `MemoryMax=256M` and `MemorySwapMax=64M` and
+kills a run that takes longer than four minutes, so runs never overlap.
 
 The service launches from `~/VS_Code_projects/handmake`. To run a single check with
 the same configuration, use `systemctl --user start handmake-reel-cleanup.service`.

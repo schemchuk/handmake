@@ -9,9 +9,17 @@ Restart=on-failure
 RestartSec=10
 Nice=10
 CPUQuota=400%
+# Memory (T87): the watcher itself stays near 35 MB; ffmpeg children peak near 0.9 GB on a
+# 1080p phone video. Swap is capped too, so a render never parks gigabytes in swap.
 MemoryMax=3G
+MemorySwapMax=256M
+# A render that hits the cap: the kernel kills ffmpeg, the watcher writes <name>.reel-error.txt
+# and keeps running. With the default OOMPolicy=stop systemd would restart the whole unit.
+OOMPolicy=continue
+# Stop: SIGTERM to the watcher only, so it finishes the current reel; whatever is left in the
+# unit after it exits, or after the timeout, is killed (never KillMode=process).
 KillMode=mixed
-TimeoutStopSec=infinity
+TimeoutStopSec=10min
 
 [Install]
 WantedBy=default.target
