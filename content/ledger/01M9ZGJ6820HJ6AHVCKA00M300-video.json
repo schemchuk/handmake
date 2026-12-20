@@ -1,0 +1,13 @@
+{
+  "tenantId": "faden-und-stimmung",
+  "postId": "01M9ZGJ6820HJ6AHVCKA00M300-video",
+  "channels": {
+    "telegram": {
+      "status": "done",
+      "remoteIds": [
+        294
+      ],
+      "updatedAt": "2026-12-20T17:30:58.142Z"
+    }
+  }
+}
