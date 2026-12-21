@@ -30,9 +30,11 @@
       "updatedAt": "2026-12-21T17:31:01.128Z"
     },
     "youtube": {
-      "status": "pending",
-      "remoteIds": [],
-      "updatedAt": "2026-12-21T17:31:01.128Z"
+      "status": "done",
+      "remoteIds": [
+        "vZAjqqO55hQ"
+      ],
+      "updatedAt": "2026-12-21T17:31:55.238Z"
     }
   }
 }
