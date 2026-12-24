@@ -25,9 +25,11 @@
       "updatedAt": "2026-12-24T17:31:37.186Z"
     },
     "threads": {
-      "status": "pending",
-      "remoteIds": [],
-      "updatedAt": "2026-12-24T17:30:51.562Z"
+      "status": "done",
+      "remoteIds": [
+        "18152667475598788"
+      ],
+      "updatedAt": "2026-12-24T19:17:24.319Z"
     },
     "youtube": {
       "status": "done",
