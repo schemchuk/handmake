@@ -11,9 +11,11 @@
       "updatedAt": "2026-12-24T17:31:00.297Z"
     },
     "instagram": {
-      "status": "pending",
-      "remoteIds": [],
-      "updatedAt": "2026-12-24T17:30:51.562Z"
+      "status": "done",
+      "remoteIds": [
+        "18119937851626533"
+      ],
+      "updatedAt": "2026-12-24T17:31:27.533Z"
     },
     "facebook": {
       "status": "pending",
