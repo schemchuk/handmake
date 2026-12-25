@@ -1,10 +1,8 @@
 # AGENTS.md — Faden und Stimmung
 
-Uses Volodymyr's brain: his rules for coding agents (language, gates, interview, git, merge,
-safety, secrets, several agents, machine) come into every Claude Code session from the brain
-plugin. Agents without the plugin (Codex) read `~/.local/share/brain/rules/*.md` at session
-start. This file holds project facts and project rules only; where it says more than the
-brain, this file wins here.
+Volodymyr's general rules are mandatory here and load by themselves (`~/.claude/CLAUDE.md`,
+`~/.codex/AGENTS.md`). This file holds only project facts and narrower rules.
+`CLAUDE.md` imports it.
 
 ## His wife's texts
 Channel/site content is written by his wife in Ukrainian and/or German. Never rewrite her texts unless asked.
@@ -23,15 +21,15 @@ Later, content may become partly AI-generated; for now texts are written by his 
 
 His wife needs a simple place to write texts and upload photos without touching Git or Markdown directly. How that works is decided in the interview and architecture.
 
-Prior art: Volodymyr's earlier project `../lumara` (Telegram + Instagram + Facebook publishing via GitHub Actions). Learn from it; do not copy it blindly.
-Legal prior art: `../coachHelp/docs/legal/` (Impressum, privacy policy, terms of service, data processing agreement). Reuse as a starting point when the product or website phase needs them; still flag to Volodymyr, never treat as final.
+Prior art: Volodymyr's earlier project lumara (Telegram + Instagram + Facebook publishing via GitHub Actions; no copy on this machine any more).
+Legal prior art: `../archive/coachHelp/docs/legal/` (Impressum, privacy policy, terms of service, data processing agreement). Reuse as a starting point when the product or website phase needs them; still flag to Volodymyr, never treat as final.
 
 ## Hard constraints
 - Use ONLY our own names and branding. Do NOT put any third-party organization's name, logo or branding anywhere (repo, content, bot, site, examples). The host organization is not named until I confirm we have written permission. This keeps us free to reuse everything without permissions.
 - Phase 1 stores NO personal data of participants.
 - Photos: authentic photos of handmade items and hands. No identifiable faces without written consent.
 - Content files carry a `provenance` field (human | ai-assisted | ai-generated).
-- Germany/GDPR applies. A public site needs Impressum and Datenschutzerklärung. Legal questions: see the brain's safety rules.
+- Germany/GDPR applies. A public site needs Impressum and Datenschutzerklärung. Legal questions: section 4 of the general rules.
 - Everything must be automated: content -> Telegram / Instagram -> website, triggered by CI. My wife writes; the pipeline does the rest.
 - Channels are pluggable: Telegram now, Instagram, Facebook and Threads next (built together), but nothing in the core may depend on a specific network.
 - Do NOT assume the tech stack. It is decided in the interview, from my goals and trade-offs you present.
