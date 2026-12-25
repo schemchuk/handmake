@@ -3631,3 +3631,25 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
 - Tests: `apps/reel/test/units.test.ts` (limits present, no detached start); manual systemd
   checks in the PR.
 
+
+### T88 — TikTok drafts for work videos (`channels`, `publisher`, `config`)
+- Status: in progress (2026-12-25).
+- Owner: claude-code · Reviewer: none · Depends on: the TikTok account `@fadenundstimmung`
+  (his wife's phone) as a target user of the sandbox app `postpilot-test`, and its refresh token.
+- Why (his word 2026-12-25): the work videos fit TikTok; other projects already send TikTok
+  drafts. The TikTok app is sandbox-only (production audit rejected 2026-12-21, postpilot ADR 026),
+  so TikTok gets **drafts**: the video lands in the account's TikTok inbox and the author posts it
+  in the app on her phone.
+- Change: channel `tiktok` (video-only, like YouTube): Content Posting API inbox upload
+  (`/v2/post/publish/inbox/video/init/`, `FILE_UPLOAD`), status poll until `SEND_TO_USER_INBOX`;
+  the remote id is the `publish_id`. The inbox takes no caption, so the publisher sends the author
+  the German caption to copy in Telegram. The refresh token may rotate: a new one is written back to
+  `TIKTOK_REFRESH_TOKEN` with `SECRETS_WRITE_TOKEN`, as for Pinterest. A TikTok failure never
+  blocks the other channels (late failure, like YouTube). `scripts/tiktok-auth.ts` gets the first
+  refresh token from a Login Kit consent. Secrets: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`
+  (the sandbox pair of postpilot), `TIKTOK_REFRESH_TOKEN`.
+- Acceptance: a work with a video, approved after the change, ends with a draft in the
+  `@fadenundstimmung` inbox and a Telegram message with its caption; a retry never uploads twice;
+  a rotated refresh token is stored; works without a video skip TikTok.
+- Tests: adapter (init, chunked upload, status, rotation, errors), render, tenant schema,
+  work-publication skip reasons.
