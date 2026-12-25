@@ -36,6 +36,10 @@ channels:
   # 2026-12-10 as a live test (unaudited API project, see docs/STATUS.md).
   youtube:
     language: de
+  # T88: work videos as drafts in the TikTok inbox of @fadenundstimmung; the
+  # author posts them in the app. Skipped until the TIKTOK_* secrets exist.
+  tiktok:
+    language: de
 
 entryNamePolicy:
   telegram: true

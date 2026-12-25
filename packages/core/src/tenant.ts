@@ -134,6 +134,8 @@ export const channelsSchema = z
     // No delay: the publisher decides per work whether YouTube runs (T78), and a
     // delayed follow-up the bot plans for a skipped channel would never close.
     youtube: z.object({ language: languageCodeSchema }).strict().optional(),
+    // T88: work videos as drafts in the TikTok inbox; no delay, as for YouTube.
+    tiktok: z.object({ language: languageCodeSchema }).strict().optional(),
     pinterest: z
       .object({
         language: z.literal('de'),
@@ -153,7 +155,7 @@ export const channelsSchema = z
 // Derived from channelsSchema — single source of truth for channel keys.
 export const knownChannelKeys = Object.keys(channelsSchema.shape);
 /** Channels that carry only a work's video: posts, shows and video-less works skip them. */
-export const videoOnlyChannelKeys: readonly string[] = ['youtube'];
+export const videoOnlyChannelKeys: readonly string[] = ['youtube', 'tiktok'];
 export const workOnlyChannelKeys: readonly string[] = [...videoOnlyChannelKeys, 'pinterest'];
 export type ChannelKey = keyof typeof channelsSchema.shape;
 
@@ -441,13 +443,15 @@ export const tenantConfigSchema = z
         message: 'pinterest requires German among tenant languages and a site',
       });
     }
-    const youtube = config.channels.youtube;
-    if (youtube && !config.languages.includes(youtube.language)) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['channels', 'youtube', 'language'],
-        message: 'youtube.language must be in tenant languages',
-      });
+    for (const key of ['youtube', 'tiktok'] as const) {
+      const video = config.channels[key];
+      if (video && !config.languages.includes(video.language)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['channels', key, 'language'],
+          message: `${key}.language must be in tenant languages`,
+        });
+      }
     }
     const facebook = config.channels.facebook;
     if (facebook && !config.languages.includes(facebook.language)) {
@@ -476,6 +480,8 @@ export function channelDelay(config: TenantConfig, channel: string): ChannelDela
 
 /** Display name of a channel key for author notices («Threads: опубліковано»). */
 export function channelLabel(channel: string): string {
+  if (channel === 'tiktok') return 'TikTok';
+  if (channel === 'youtube') return 'YouTube';
   return channel.charAt(0).toUpperCase() + channel.slice(1);
 }
 

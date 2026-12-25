@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 
-import { pinterestSecretNames, youtubeSecretNames } from '@handmake/channels';
+import { pinterestSecretNames, tiktokSecretNames, youtubeSecretNames } from '@handmake/channels';
 import {
   collectionSchema,
   videoOnlyChannelKeys,
@@ -15,6 +15,7 @@ import type { DispatchPayload } from './payload';
 
 const workChannelSecrets: Record<string, readonly string[]> = {
   youtube: youtubeSecretNames,
+  tiktok: tiktokSecretNames,
   pinterest: pinterestSecretNames,
 };
 
@@ -109,6 +110,13 @@ export async function prepareWorkPublication(
         if (env['PINTEREST_SANDBOX_ONLY'] === 'true' && !tenant.channels.pinterest?.sandbox)
           return [{ channel, reason: 'live only' }];
       }
+      // A rotated TikTok refresh token must be stored before the old one is used up.
+      if (
+        channel === 'tiktok' &&
+        env['GITHUB_ACTIONS'] === 'true' &&
+        !env['SECRETS_WRITE_TOKEN']?.trim()
+      )
+        return [{ channel, reason: 'secrets missing' }];
       return (workChannelSecrets[channel] ?? []).some((name) => !env[name]?.trim())
         ? [{ channel, reason: 'secrets missing' }]
         : [];
