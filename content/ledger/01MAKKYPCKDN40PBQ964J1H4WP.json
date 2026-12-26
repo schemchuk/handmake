@@ -18,8 +18,9 @@
       "updatedAt": "2026-12-26T17:31:52.770Z"
     },
     "facebook": {
-      "status": "pending",
+      "status": "failed",
       "remoteIds": [],
+      "error": "Facebook /1535779399608717/photos failed: Missing or invalid image file",
       "updatedAt": "2026-12-26T17:31:14.438Z"
     },
     "threads": {
