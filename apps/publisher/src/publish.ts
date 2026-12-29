@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import {
+  createBufferTiktokAdapter,
   createFacebookAdapter,
   createInstagramAdapter,
   createPinterestAdapter,
@@ -9,6 +10,7 @@ import {
   createThreadsAdapter,
   createTiktokAdapter,
   createYoutubeAdapter,
+  tiktokViaBuffer,
 } from '@handmake/channels';
 import {
   anonymousEditPlanSchema,
@@ -137,12 +139,15 @@ export function defaultRegistry(
       // F43: fixed-name secrets resolve per delivery; uploads the work video.
       registry.register(createYoutubeAdapter());
     } else if (key === 'tiktok') {
-      // T88: inbox drafts; a rotated refresh token goes back to GitHub Secrets.
+      // T89: Buffer publishes. Without its secrets T88: inbox drafts; a rotated
+      // refresh token goes back to GitHub Secrets.
       registry.register(
-        createTiktokAdapter({
-          fetchImpl,
-          saveRefreshToken: (token) => saveTiktokRefreshToken(token, env),
-        }),
+        tiktokViaBuffer(env)
+          ? createBufferTiktokAdapter({ fetchImpl })
+          : createTiktokAdapter({
+              fetchImpl,
+              saveRefreshToken: (token) => saveTiktokRefreshToken(token, env),
+            }),
       );
     } else if (key === 'facebook') {
       // Same Meta Graph pattern as Instagram (T26b): fixed-name secrets,
@@ -547,7 +552,9 @@ export async function runPublish(
       log(`channel ${channel}: delivered ${delivered[channel]!.length} remote id(s)`);
       // T88: the inbox draft has no caption; the author pastes it in the TikTok app.
       const tiktokCaption =
-        channel === 'tiktok' ? ops.find((op) => op.kind === 'video') : undefined;
+        channel === 'tiktok' && !tiktokViaBuffer(env)
+          ? ops.find((op) => op.kind === 'video')
+          : undefined;
       if (tiktokCaption?.kind === 'video' && startAt < ops.length)
         await notify(
           'author',

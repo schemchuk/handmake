@@ -4,14 +4,15 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
 
-import { createTiktokAdapter } from '@handmake/channels';
+import { createBufferTiktokAdapter, createTiktokAdapter } from '@handmake/channels';
 import { ChannelRegistry } from '@handmake/core';
 import type { PublishedCallbackBody, WorkPublication } from '@handmake/core';
 import { FakeChannelAdapter, FakeNotifier } from '@handmake/core/testing';
 import { GitRepoContentStore } from '@handmake/stores';
 import { afterAll, beforeAll, beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 
-import { runPublish } from '../src/publish';
+import { defaultRegistry, runPublish } from '../src/publish';
+import { loadTenantConfig } from '../src/tenant-config';
 import type { DispatchPayload } from '../src/payload';
 import { writeTelegramOnlyTenantConfig } from './helpers/tenant-config';
 
@@ -52,6 +53,7 @@ const secrets = {
   TIKTOK_CLIENT_SECRET: 'secret',
   TIKTOK_REFRESH_TOKEN: 'refresh',
 };
+const bufferSecrets = { BUFFER_API_KEY: 'key', BUFFER_TIKTOK_CHANNEL_ID: 'channel1' };
 const uploadUrl = 'https://open-upload.tiktokapis.com/video/?upload_id=fixture';
 
 let videoBytes: Uint8Array;
@@ -112,7 +114,11 @@ function tiktok(status = 'SEND_TO_USER_INBOX') {
 }
 
 async function run(
-  options: { env?: NodeJS.ProcessEnv; fetchImpl?: ReturnType<typeof tiktok> } = {},
+  options: {
+    env?: NodeJS.ProcessEnv;
+    fetchImpl?: ReturnType<typeof tiktok>;
+    buffer?: boolean;
+  } = {},
 ) {
   const registry = new ChannelRegistry();
   const telegram = new FakeChannelAdapter({
@@ -121,7 +127,8 @@ async function run(
   });
   registry.register(telegram);
   const fetchImpl = options.fetchImpl ?? tiktok();
-  registry.register(createTiktokAdapter({ fetchImpl, sleep: async () => {} }));
+  const create = options.buffer ? createBufferTiktokAdapter : createTiktokAdapter;
+  registry.register(create({ fetchImpl, sleep: async () => {} }));
   const payloadPath = path.join(root, 'payload.json');
   await writeFile(payloadPath, JSON.stringify(current));
   const result = await runPublish(payloadPath, {
@@ -183,5 +190,57 @@ describe('TikTok inbox drafts (T88)', () => {
     expect((await store.readLedger(tenantId, `${id}-video`))?.channels.telegram?.status).toBe(
       'done',
     );
+  });
+});
+
+describe('TikTok through Buffer (T89)', () => {
+  const buffer = (status: string) =>
+    vi.fn<typeof fetch>(async (input, init) => {
+      if (String(input) === 'https://uploads.buffer.com/uploads')
+        return new Response(JSON.stringify({ id: 'asset1', status: 'ready' }), { status: 201 });
+      const { query } = JSON.parse(String(init?.body)) as { query: string };
+      const data = query.startsWith('query Channel')
+        ? { channel: { organizationId: 'org1', service: 'tiktok' } }
+        : query.startsWith('query RecentPosts')
+          ? { posts: { edges: [] } }
+          : query.startsWith('mutation')
+            ? { createPost: { __typename: 'PostActionSuccess', post: { id: 'post1' } } }
+            : { post: { status } };
+      return new Response(JSON.stringify({ data }));
+    });
+  const creates = (fetchImpl: ReturnType<typeof buffer>) =>
+    fetchImpl.mock.calls.filter(([, init]) => String(init?.body).includes('mutation')).length;
+
+  it('publishes without the draft secrets and asks nobody to finish the post', async () => {
+    const env = { ...bufferSecrets, GITHUB_ACTIONS: 'true' };
+    await run({ env, buffer: true, fetchImpl: buffer('sent') });
+    expect((await store.readLedger(tenantId, id))?.channels.tiktok).toMatchObject({
+      status: 'done',
+      remoteIds: ['post1'],
+    });
+    expect(notifier.messages.filter(({ message }) => message.startsWith('TikTok:'))).toEqual([]);
+  });
+
+  it('a rerun after a failed post checks it and never posts a second one', async () => {
+    const env = bufferSecrets;
+    const first = buffer('error');
+    await expect(run({ env, buffer: true, fetchImpl: first })).rejects.toThrow(/could not publish/);
+    expect(creates(first)).toBe(1);
+    expect((await store.readLedger(tenantId, id))?.channels.tiktok).toMatchObject({
+      status: 'failed',
+      remoteIds: ['post1'],
+    });
+    const second = buffer('sent');
+    await run({ env, buffer: true, fetchImpl: second });
+    expect(creates(second)).toBe(0);
+    expect((await store.readLedger(tenantId, id))?.channels.tiktok?.status).toBe('done');
+  });
+
+  it('is wired only when both Buffer secrets exist', async () => {
+    const tenant = await loadTenantConfig(tenantId, root);
+    const name = (env: NodeJS.ProcessEnv) =>
+      defaultRegistry(tenant, env, ['tiktok']).get('tiktok').constructor.name;
+    expect(name({ ...secrets, ...bufferSecrets })).toBe('BufferTiktokAdapter');
+    expect(name({ ...secrets, BUFFER_API_KEY: 'key' })).toBe('TiktokAdapter');
   });
 });

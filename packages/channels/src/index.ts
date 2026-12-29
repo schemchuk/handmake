@@ -13,6 +13,7 @@ export * from './threads/render';
 export * from './youtube/adapter';
 export * from './youtube/render';
 export * from './tiktok/adapter';
+export * from './tiktok/buffer';
 export * from './tiktok/render';
 
 export { appendAuthenticity } from './authenticity';
