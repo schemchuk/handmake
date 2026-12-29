@@ -1,6 +1,11 @@
 # STATUS
 
 - **Active agent:** none.
+- **T89 in review 2026-12-29** (PR #243, CI green, not merged): TikTok videos publish themselves through
+  Buffer once `BUFFER_API_KEY` and `BUFFER_TIKTOK_CHANNEL_ID` exist; without them T88 drafts go on.
+  **Next:** Volodymyr's OK for `publish.yml` (two new secrets), merge; then a free Buffer account,
+  `@fadenundstimmung5` connected, key (all scopes) and channel id into GitHub Secrets, a read-only
+  check of the key, and the first approved work video. No Worker deploy needed.
 - **Moved 2026-12-29:** the repo lives in `~/VS_Code_projects/faden-und-stimmung/handmake`, next to the
   new sister project `stichfilm` (videos on handmade themes, private repo, gate 1). PR #242: reel units
   point there; installed units updated, watcher restarted. Brain `projects.toml` updated.
