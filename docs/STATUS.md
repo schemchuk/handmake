@@ -7,7 +7,7 @@
   posting: key, channel, video upload, shape of the post request. **Accepted 2026-12-29:** the first
   live video (work `01MB0Q6X…`, run 52586252105) is public with its caption, checked without login.
   Way back to drafts: delete the secret `BUFFER_API_KEY`.
-- **T91 done 2026-12-29** (PR #245, `e6dd8de`): the site footer, JSON-LD and `/llms.txt` link TikTok.
+- **T91 done 2026-12-29** (PR #245, `e6dd8de`): the site footer, JSON-LD and `/llms.txt` link TikTok, live checked.
 - **T90 done 2026-12-29** (PR #244, `a97453e`, merged with Volodymyr's OK): the Datenschutzerklärung names
   TikTok and Buffer. Site run 52541417670, live checked in both languages.
 - **TikTok profile (2026-12-29):** stays a personal account, bio ends with "Impressum: fadenundstimmung.de"
