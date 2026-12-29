@@ -36,8 +36,8 @@ channels:
   # 2026-12-10 as a live test (unaudited API project, see docs/STATUS.md).
   youtube:
     language: de
-  # T88: work videos as drafts in the TikTok inbox of @fadenundstimmung5; the
-  # author posts them in the app. Skipped until the TIKTOK_* secrets exist.
+  # T89: work videos go public on @fadenundstimmung5 through Buffer; without
+  # the BUFFER_* secrets they become drafts in the TikTok inbox (T88).
   tiktok:
     language: de
 
@@ -149,6 +149,8 @@ site:
       lead: [uk]
     - network: youtube
       url: https://www.youtube.com/@FadenundStimmung
+    - network: tiktok
+      url: https://www.tiktok.com/@fadenundstimmung5
     # Pinterest is hidden until Standard access: sandbox pins are visible
     # only to the owner, so visitors land on an empty profile.
     # - network: pinterest
