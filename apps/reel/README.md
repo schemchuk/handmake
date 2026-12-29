@@ -140,7 +140,7 @@ journalctl --user -u handmake-reel-cleanup.service
 A run peaks near 45 MB; the unit caps it at `MemoryMax=256M` and `MemorySwapMax=64M` and
 kills a run that takes longer than four minutes, so runs never overlap.
 
-The service launches from `~/VS_Code_projects/handmake`. To run a single check with
+The service launches from `~/VS_Code_projects/faden-und-stimmung/handmake`. To run a single check with
 the same configuration, use `systemctl --user start handmake-reel-cleanup.service`.
 
 Each run asks the bot for queue hand-offs in one signed request. Each hand-off is a cutoff:
