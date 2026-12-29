@@ -3635,10 +3635,11 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
 ### T88 — TikTok drafts for work videos (`channels`, `publisher`, `config`)
 - Status: in progress (2026-12-25).
 - Owner: claude-code · Reviewer: none · Depends on: the TikTok account `@fadenundstimmung5`
-  (his wife's phone) as a target user of the sandbox app `postpilot-test`, and its refresh token.
-- Why (his word 2026-12-25): the work videos fit TikTok; other projects already send TikTok
-  drafts. The TikTok app is sandbox-only (production audit rejected 2026-12-21, postpilot ADR 026),
-  so TikTok gets **drafts**: the video lands in the account's TikTok inbox and the author posts it
+  (his wife's phone) as a target user of the sandbox of our own TikTok app "Faden und Stimmung"
+  (created 2026-12-29 in Volodymyr's developer account; no link to any other project), and its
+  refresh token.
+- Why (his word 2026-12-25): the work videos fit TikTok. The app stays in sandbox (no app review;
+  the production form would need Terms of Service we do not have yet), so TikTok gets **drafts**: the video lands in the account's TikTok inbox and the author posts it
   in the app on her phone.
 - Change: channel `tiktok` (video-only, like YouTube): Content Posting API inbox upload
   (`/v2/post/publish/inbox/video/init/`, `FILE_UPLOAD`), status poll until `SEND_TO_USER_INBOX`;
@@ -3646,8 +3647,11 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
   the German caption to copy in Telegram. The refresh token may rotate: a new one is written back to
   `TIKTOK_REFRESH_TOKEN` with `SECRETS_WRITE_TOKEN`, as for Pinterest. A TikTok failure never
   blocks the other channels (late failure, like YouTube). `scripts/tiktok-auth.ts` gets the first
-  refresh token from a Login Kit consent. Secrets: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`
-  (the sandbox pair of postpilot), `TIKTOK_REFRESH_TOKEN`.
+  refresh token from a Login Kit consent (redirect URI `https://fadenundstimmung.de/`; the agent
+  pastes the address back). Secrets: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET` (the sandbox pair
+  of our app), `TIKTOK_REFRESH_TOKEN`. The sandbox Terms of Service field points to /impressum/
+  for now; a real Nutzungsbedingungen page and a TikTok paragraph in the Datenschutzerklärung
+  need Volodymyr's OK.
 - Acceptance: a work with a video, approved after the change, ends with a draft in the
   `@fadenundstimmung5` inbox and a Telegram message with its caption; a retry never uploads twice;
   a rotated refresh token is stored; works without a video skip TikTok.
