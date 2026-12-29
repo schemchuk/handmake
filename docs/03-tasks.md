@@ -3633,7 +3633,7 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
 
 
 ### T88 — TikTok drafts for work videos (`channels`, `publisher`, `config`)
-- Status: merged 2026-12-29 (PR #240); acceptance waits for the first approved work video.
+- Status: done 2026-12-29 (PR #240); superseded by T89, the drafts stay as the fallback without Buffer.
 - Owner: claude-code · Reviewer: none · Depends on: the TikTok account `@fadenundstimmung5`
   (his wife's phone) as a target user of the sandbox of our own TikTok app "Faden und Stimmung"
   (created 2026-12-29 in Volodymyr's developer account; no link to any other project), and its
@@ -3684,7 +3684,7 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
 - Tests: `legal.test.ts` finds both in the rendered page.
 
 ### T91 — Site: link the TikTok profile (`site`, `config`)
-- Status: in review.
+- Status: done (2026-12-29, PR #245, `e6dd8de`).
 - Owner: claude-code · Reviewer: none · Depends on: T89 accepted (the profile has a public video)
 - Change: `tiktok` in `site.profiles` (footer, JSON-LD `sameAs`, `/llms.txt`); the footer takes
   network names from `channelLabel` in core, so it prints "TikTok".

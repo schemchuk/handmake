@@ -4,23 +4,22 @@
 - **T89 live since 2026-12-29** (PR #243, `8b44e43`): TikTok videos publish themselves through Buffer.
   Free Buffer account (his wife's), `@fadenundstimmung5` connected; `BUFFER_API_KEY` (expires
   2027-12-29) and `BUFFER_TIKTOK_CHANNEL_ID` are in `.env` and GitHub Secrets. Checked live without
-  posting: key, channel, video upload, shape of the post request. **Next:** the first approved work
-  video must be public on TikTok with its caption; then T89 is accepted. Way back to drafts: delete
-  the secret `BUFFER_API_KEY`.
+  posting: key, channel, video upload, shape of the post request. **Accepted 2026-12-29:** the first
+  live video (work `01MB0Q6X…`, run 52586252105) is public with its caption, checked without login.
+  Way back to drafts: delete the secret `BUFFER_API_KEY`.
+- **T91 done 2026-12-29** (PR #245, `e6dd8de`): the site footer, JSON-LD and `/llms.txt` link TikTok.
 - **T90 done 2026-12-29** (PR #244, `a97453e`, merged with Volodymyr's OK): the Datenschutzerklärung names
   TikTok and Buffer. Site run 52541417670, live checked in both languages.
 - **TikTok profile (2026-12-29):** stays a personal account, bio ends with "Impressum: fadenundstimmung.de"
-  (a clickable link needs 1,000 followers or a registered business). Reminders: from 2027-01-05 rename
-  "Fadenundstimmung" to "Faden und Stimmung"; after the first public video add TikTok to `site.profiles`
-  (the footer in `Base.astro` would print "Tiktok", fix the label there).
+  (a clickable link needs 1,000 followers or a registered business). Reminder: from 2027-01-05 rename
+  "Fadenundstimmung" to "Faden und Stimmung".
 - **Moved 2026-12-29:** the repo lives in `~/VS_Code_projects/faden-und-stimmung/handmake`, next to the
   new sister project `stichfilm` (videos on handmade themes, private repo, gate 1). PR #242: reel units
   point there; installed units updated, watcher restarted. Brain `projects.toml` updated.
 - **T88 merged 2026-12-29** (PR #240, `00f63f0`; bot Worker `700ff950`): work videos go as drafts to
   TikTok `@fadenundstimmung5` (wife's account) through our own sandbox app "Faden und Stimmung"
   (Volodymyr's developer account; nothing shared with other projects). Secrets `TIKTOK_CLIENT_KEY`,
-  `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN` set. **Next:** check the first approved work video
-  lands in her TikTok inbox + caption in Telegram (only if Buffer is off). Sandbox Terms of Service field points to /impressum/.
+  `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN` set. The drafts are only the fallback when Buffer is off (never checked live). Sandbox Terms of Service field points to /impressum/.
 - **T87 done 2026-12-19** (PR #238, `2e09665`): reel units cap RAM and swap. Watch: `MemoryMax=3G`,
   `MemorySwapMax=256M`, `OOMPolicy=continue`, `TimeoutStopSec=10min`; cleanup: 256M/64M,
   `TimeoutStartSec=4min`. Installed in `~/.config/systemd/user/`, reloaded, watcher restarted.
