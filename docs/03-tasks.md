@@ -3633,7 +3633,7 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
 
 
 ### T88 — TikTok drafts for work videos (`channels`, `publisher`, `config`)
-- Status: in progress (2026-12-25).
+- Status: merged 2026-12-29 (PR #240); acceptance waits for the first approved work video.
 - Owner: claude-code · Reviewer: none · Depends on: the TikTok account `@fadenundstimmung5`
   (his wife's phone) as a target user of the sandbox of our own TikTok app "Faden und Stimmung"
   (created 2026-12-29 in Volodymyr's developer account; no link to any other project), and its

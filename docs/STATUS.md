@@ -1,6 +1,12 @@
 # STATUS
 
 - **Active agent:** none.
+- **T88 merged 2026-12-29** (PR #240, `00f63f0`; bot Worker `700ff950`): work videos go as drafts to
+  TikTok `@fadenundstimmung5` (wife's account) through our own sandbox app "Faden und Stimmung"
+  (Volodymyr's developer account; nothing shared with other projects). Secrets `TIKTOK_CLIENT_KEY`,
+  `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN` set. **Next:** check the first approved work video
+  lands in her TikTok inbox + caption in Telegram; then PR with a TikTok paragraph for the
+  Datenschutzerklärung (legal: his OK). Sandbox Terms of Service field points to /impressum/.
 - **T87 done 2026-12-19** (PR #238, `2e09665`): reel units cap RAM and swap. Watch: `MemoryMax=3G`,
   `MemorySwapMax=256M`, `OOMPolicy=continue`, `TimeoutStopSec=10min`; cleanup: 256M/64M,
   `TimeoutStartSec=4min`. Installed in `~/.config/systemd/user/`, reloaded, watcher restarted.
