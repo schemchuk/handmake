@@ -1,11 +1,13 @@
 # STATUS
 
 - **Active agent:** none.
-- **T89 merged 2026-12-29** (PR #243, `8b44e43`): TikTok videos publish themselves through Buffer once
-  `BUFFER_API_KEY` and `BUFFER_TIKTOK_CHANNEL_ID` exist; until then T88 drafts go on.
-  **Next:** Volodymyr is opening the free Buffer account (2026-12-29); then connect `@fadenundstimmung5`,
-  key (all scopes) and channel id into GitHub Secrets, a read-only check of the key, and the first
-  approved work video. No Worker deploy needed.
+- **T89 live since 2026-12-29** (PR #243, `8b44e43`): TikTok videos publish themselves through Buffer.
+  Free Buffer account (his wife's), `@fadenundstimmung5` connected; `BUFFER_API_KEY` (expires
+  2027-12-29) and `BUFFER_TIKTOK_CHANNEL_ID` are in `.env` and GitHub Secrets. Checked live without
+  posting: key, channel, video upload, shape of the post request. **Next:** the first approved work
+  video must be public on TikTok with its caption; then T89 is accepted. Way back to drafts: delete
+  the secret `BUFFER_API_KEY`. Legal, open: the TikTok paragraph of the Datenschutzerklärung (his OK)
+  should name Buffer.
 - **Moved 2026-12-29:** the repo lives in `~/VS_Code_projects/faden-und-stimmung/handmake`, next to the
   new sister project `stichfilm` (videos on handmade themes, private repo, gate 1). PR #242: reel units
   point there; installed units updated, watcher restarted. Brain `projects.toml` updated.

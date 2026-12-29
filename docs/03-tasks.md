@@ -3659,7 +3659,7 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
   work-publication skip reasons.
 
 ### T89 — TikTok videos publish themselves through Buffer (`channels`, `publisher`)
-- Status: merged 2026-12-29 (PR #243); acceptance waits for the Buffer key and the first approved work video.
+- Status: merged 2026-12-29 (PR #243); live, the Buffer key is set; acceptance waits for the first approved work video.
 - Owner: claude-code · Reviewer: none · Depends on: T88; a free Buffer account with
   `@fadenundstimmung5` connected, its API key and the channel id (Volodymyr, one step at a time).
 - Why (his word 2026-12-29): nobody should have to finish the draft by hand. ADR 017.
