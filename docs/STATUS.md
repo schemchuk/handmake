@@ -1,6 +1,9 @@
 # STATUS
 
 - **Active agent:** none.
+- **Moved 2026-12-29:** the repo lives in `~/VS_Code_projects/faden-und-stimmung/handmake`, next to the
+  new sister project `stichfilm` (videos on handmade themes, private repo, gate 1). PR #242: reel units
+  point there; installed units updated, watcher restarted. Brain `projects.toml` updated.
 - **T88 merged 2026-12-29** (PR #240, `00f63f0`; bot Worker `700ff950`): work videos go as drafts to
   TikTok `@fadenundstimmung5` (wife's account) through our own sandbox app "Faden und Stimmung"
   (Volodymyr's developer account; nothing shared with other projects). Secrets `TIKTOK_CLIENT_KEY`,
