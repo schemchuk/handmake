@@ -3634,7 +3634,7 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
 
 ### T88 — TikTok drafts for work videos (`channels`, `publisher`, `config`)
 - Status: in progress (2026-12-25).
-- Owner: claude-code · Reviewer: none · Depends on: the TikTok account `@fadenundstimmung`
+- Owner: claude-code · Reviewer: none · Depends on: the TikTok account `@fadenundstimmung5`
   (his wife's phone) as a target user of the sandbox app `postpilot-test`, and its refresh token.
 - Why (his word 2026-12-25): the work videos fit TikTok; other projects already send TikTok
   drafts. The TikTok app is sandbox-only (production audit rejected 2026-12-21, postpilot ADR 026),
@@ -3649,7 +3649,7 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
   refresh token from a Login Kit consent. Secrets: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`
   (the sandbox pair of postpilot), `TIKTOK_REFRESH_TOKEN`.
 - Acceptance: a work with a video, approved after the change, ends with a draft in the
-  `@fadenundstimmung` inbox and a Telegram message with its caption; a retry never uploads twice;
+  `@fadenundstimmung5` inbox and a Telegram message with its caption; a retry never uploads twice;
   a rotated refresh token is stored; works without a video skip TikTok.
 - Tests: adapter (init, chunked upload, status, rotation, errors), render, tenant schema,
   work-publication skip reasons.

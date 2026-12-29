@@ -1,4 +1,4 @@
-// One-off local helper (T88): get a TikTok refresh token for @fadenundstimmung.
+// One-off local helper (T88): get a TikTok refresh token for @fadenundstimmung5.
 // Usage: pnpm -C apps/publisher exec tsx scripts/tiktok-auth.ts
 // Reads TIKTOK_CLIENT_KEY and TIKTOK_CLIENT_SECRET from the environment (the sandbox pair
 // of the app "postpilot-test"). The account must be a target user of that sandbox. The
@@ -23,7 +23,7 @@ auth.search = new URLSearchParams({
   redirect_uri: redirectUri,
   state,
 }).toString();
-console.log('\nOpen this link logged in as @fadenundstimmung and allow access:\n');
+console.log('\nOpen this link logged in as @fadenundstimmung5 and allow access:\n');
 console.log(auth.toString() + '\n');
 
 const rl = createInterface({ input: process.stdin, output: process.stdout });
