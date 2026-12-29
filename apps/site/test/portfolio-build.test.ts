@@ -613,6 +613,7 @@ describe('profile fixture builds', () => {
           { network: 'instagram', url: 'https://example.invalid/profile?x=<&y=>', lead: ['de'] },
           { network: 'telegram', url: 'https://t.me/fixture', lead: ['uk'] },
           { network: 'custom network', url: 'https://example.invalid/custom' },
+          { network: 'tiktok', url: 'https://example.invalid/tiktok' },
         ];
         tenant.site!.circle = {
           joinUrl: tenant.channels.telegram!.joinUrl!,
@@ -687,10 +688,11 @@ describe('profile fixture builds', () => {
             expect(footer.indexOf(lang === 'de' ? '>Instagram<' : '>Telegram<')).toBeLessThan(
               footer.indexOf(lang === 'de' ? '>Telegram<' : '>Instagram<'),
             );
-            expect(footer.match(/rel="me"/g)).toHaveLength(3);
+            expect(footer.match(/rel="me"/g)).toHaveLength(4);
             expect(footer).not.toContain('target=');
             expect(footer).not.toContain('join-channel');
             expect(footer).toContain('Custom network');
+            expect(footer).toContain('>TikTok<');
             const json = page.match(
               /<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
             )![1]!;

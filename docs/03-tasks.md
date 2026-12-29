@@ -3659,7 +3659,7 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
   work-publication skip reasons.
 
 ### T89 — TikTok videos publish themselves through Buffer (`channels`, `publisher`)
-- Status: merged 2026-12-29 (PR #243); live, the Buffer key is set; acceptance waits for the first approved work video.
+- Status: done 2026-12-29 (PR #243); accepted on the first live video the same evening (run 52586252105).
 - Owner: claude-code · Reviewer: none · Depends on: T88; a free Buffer account with
   `@fadenundstimmung5` connected, its API key and the channel id (Volodymyr, one step at a time).
 - Why (his word 2026-12-29): nobody should have to finish the draft by hand. ADR 017.
@@ -3682,3 +3682,11 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
 - Acceptance: the live page /datenschutz/ shows both; no TikTok link in the footer yet (it waits
   for the first public video).
 - Tests: `legal.test.ts` finds both in the rendered page.
+
+### T91 — Site: link the TikTok profile (`site`, `config`)
+- Status: in review.
+- Owner: claude-code · Reviewer: none · Depends on: T89 accepted (the profile has a public video)
+- Change: `tiktok` in `site.profiles` (footer, JSON-LD `sameAs`, `/llms.txt`); the footer takes
+  network names from `channelLabel` in core, so it prints "TikTok".
+- Acceptance: the live footer links https://www.tiktok.com/@fadenundstimmung5 in both languages.
+- Tests: the footer fixture build has a `tiktok` profile.
