@@ -23,6 +23,8 @@ describe('legal publication policy', () => {
     expect(privacy).toContain('höchstens 400 Tage');
     expect(privacy).toContain('keine Informationen auf dem Endgerät gespeichert');
     expect(privacy).toContain('Telegram-Gruppe «Faden und Stimmung · Austausch»');
+    expect(privacy).toContain('TikTok Technology Limited');
+    expect(privacy).toContain('Veröffentlichung auf TikTok über Buffer');
     const additions = privacy.indexOf('id="mServices"');
     expect(additions).toBeGreaterThan(privacy.indexOf('id="m136"'));
     expect(additions).toBeLessThan(privacy.indexOf('id="m15"'));

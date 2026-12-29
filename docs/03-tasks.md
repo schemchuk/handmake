@@ -3670,3 +3670,15 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
   touches the phone; a rerun never posts it twice; without the secrets drafts work as before.
 - Tests: adapter (upload, publish, unclear answers, reruns, errors), publisher (ledger, no draft
   message, wiring by secrets).
+
+### T90 — Datenschutzerklärung names TikTok and Buffer (`site`, legal)
+- Status: in review; the merge waits for Volodymyr's OK (legal text).
+- Owner: claude-code · Reviewer: none · Depends on: T88, T89
+- Why: work videos go public on TikTok through Buffer; the privacy policy named neither (ADR 017).
+- Change: a TikTok entry under "Präsenzen in sozialen Netzwerken" (joint controllership for TikTok
+  Analytics) and a Buffer paragraph next to the API publishing paragraph; new date. Checked
+  2026-12-29: TikTok's EEA terms (provider, address), its Analytics Joint Controller Addendum,
+  buffer.com/legal, and Buffer's active EU-U.S. DPF entry (participant 4728).
+- Acceptance: the live page /datenschutz/ shows both; no TikTok link in the footer yet (it waits
+  for the first public video).
+- Tests: `legal.test.ts` finds both in the rendered page.
