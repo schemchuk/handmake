@@ -8,6 +8,8 @@
   video must be public on TikTok with its caption; then T89 is accepted. Way back to drafts: delete
   the secret `BUFFER_API_KEY`. Legal, open: the TikTok paragraph of the Datenschutzerklärung (his OK)
   should name Buffer.
+- **T90 in review 2026-12-29** (PR #244): the Datenschutzerklärung names TikTok and Buffer. **Blocked on:**
+  Volodymyr's OK (legal text). After the merge run the Site workflow and check /datenschutz/ live.
 - **TikTok profile (2026-12-29):** stays a personal account, bio ends with "Impressum: fadenundstimmung.de"
   (a clickable link needs 1,000 followers or a registered business). Reminders: from 2027-01-05 rename
   "Fadenundstimmung" to "Faden und Stimmung"; after the first public video add TikTok to `site.profiles`
