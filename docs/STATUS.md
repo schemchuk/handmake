@@ -6,10 +6,9 @@
   2027-12-29) and `BUFFER_TIKTOK_CHANNEL_ID` are in `.env` and GitHub Secrets. Checked live without
   posting: key, channel, video upload, shape of the post request. **Next:** the first approved work
   video must be public on TikTok with its caption; then T89 is accepted. Way back to drafts: delete
-  the secret `BUFFER_API_KEY`. Legal, open: the TikTok paragraph of the Datenschutzerklärung (his OK)
-  should name Buffer.
-- **T90 in review 2026-12-29** (PR #244): the Datenschutzerklärung names TikTok and Buffer. **Blocked on:**
-  Volodymyr's OK (legal text). After the merge run the Site workflow and check /datenschutz/ live.
+  the secret `BUFFER_API_KEY`.
+- **T90 done 2026-12-29** (PR #244, `a97453e`, merged with Volodymyr's OK): the Datenschutzerklärung names
+  TikTok and Buffer. Site run 52541417670, live checked in both languages.
 - **TikTok profile (2026-12-29):** stays a personal account, bio ends with "Impressum: fadenundstimmung.de"
   (a clickable link needs 1,000 followers or a registered business). Reminders: from 2027-01-05 rename
   "Fadenundstimmung" to "Faden und Stimmung"; after the first public video add TikTok to `site.profiles`
@@ -21,8 +20,7 @@
   TikTok `@fadenundstimmung5` (wife's account) through our own sandbox app "Faden und Stimmung"
   (Volodymyr's developer account; nothing shared with other projects). Secrets `TIKTOK_CLIENT_KEY`,
   `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN` set. **Next:** check the first approved work video
-  lands in her TikTok inbox + caption in Telegram; then PR with a TikTok paragraph for the
-  Datenschutzerklärung (legal: his OK). Sandbox Terms of Service field points to /impressum/.
+  lands in her TikTok inbox + caption in Telegram (only if Buffer is off). Sandbox Terms of Service field points to /impressum/.
 - **T87 done 2026-12-19** (PR #238, `2e09665`): reel units cap RAM and swap. Watch: `MemoryMax=3G`,
   `MemorySwapMax=256M`, `OOMPolicy=continue`, `TimeoutStopSec=10min`; cleanup: 256M/64M,
   `TimeoutStartSec=4min`. Installed in `~/.config/systemd/user/`, reloaded, watcher restarted.
@@ -45,8 +43,8 @@
   German + Ukrainian (Claude-written on Volodymyr's instruction). Needs a Site run to go live.
   Site run done, live. AEO outreach: landshut.de event calendar series (Tue+Thu 14:00,
   2026-12-08..2027-12-31) submitted 2026-12-04, live (seen 2026-12-29), but its text still says
-  "sticken, stricken" (wrong since 2026-12-14): correction letter to presse@landshut.de waits for
-  Volodymyr's OK; landshut-news.de shows the same crafts. Gründl Stricktreffen-Map
+  "sticken, stricken" (wrong since 2026-12-14): correction letter sent to presse@landshut.de on
+  2026-12-29, check the page from 2027-01-07; landshut-news.de shows the same crafts. Gründl Stricktreffen-Map
   submitted by Volodymyr by hand 2026-12-04 (hCaptcha blocks agents), awaits Gründl review.
   Rerun the Perplexity prompts (~/Documents/handmake-aeo/prompts.md) in 2-4 weeks and compare.
 - **T85 done 2026-12-04** (PR #214, `e52479a`): front-page circle intro, JSON-LD description and

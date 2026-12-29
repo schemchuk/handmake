@@ -3672,7 +3672,7 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
   message, wiring by secrets).
 
 ### T90 — Datenschutzerklärung names TikTok and Buffer (`site`, legal)
-- Status: in review; the merge waits for Volodymyr's OK (legal text).
+- Status: done (2026-12-29, PR #244, `a97453e`), live.
 - Owner: claude-code · Reviewer: none · Depends on: T88, T89
 - Why: work videos go public on TikTok through Buffer; the privacy policy named neither (ADR 017).
 - Change: a TikTok entry under "Präsenzen in sozialen Netzwerken" (joint controllership for TikTok
