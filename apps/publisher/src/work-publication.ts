@@ -1,7 +1,12 @@
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 
-import { pinterestSecretNames, tiktokSecretNames, youtubeSecretNames } from '@handmake/channels';
+import {
+  pinterestSecretNames,
+  tiktokSecretNames,
+  tiktokViaBuffer,
+  youtubeSecretNames,
+} from '@handmake/channels';
 import {
   collectionSchema,
   videoOnlyChannelKeys,
@@ -110,6 +115,7 @@ export async function prepareWorkPublication(
         if (env['PINTEREST_SANDBOX_ONLY'] === 'true' && !tenant.channels.pinterest?.sandbox)
           return [{ channel, reason: 'live only' }];
       }
+      if (channel === 'tiktok' && tiktokViaBuffer(env)) return [];
       // A rotated TikTok refresh token must be stored before the old one is used up.
       if (
         channel === 'tiktok' &&

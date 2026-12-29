@@ -3657,3 +3657,16 @@ against the AGENTS.md roles (fixed 2026-11-23); T80b: owner Codex, reviewer clau
   a rotated refresh token is stored; works without a video skip TikTok.
 - Tests: adapter (init, chunked upload, status, rotation, errors), render, tenant schema,
   work-publication skip reasons.
+
+### T89 — TikTok videos publish themselves through Buffer (`channels`, `publisher`)
+- Status: in review.
+- Owner: claude-code · Reviewer: none · Depends on: T88; a free Buffer account with
+  `@fadenundstimmung5` connected, its API key and the channel id (Volodymyr, one step at a time).
+- Why (his word 2026-12-29): nobody should have to finish the draft by hand. ADR 017.
+- Change: `BufferTiktokAdapter` for the channel `tiktok`, chosen when `BUFFER_API_KEY` and
+  `BUFFER_TIKTOK_CHANNEL_ID` exist (live runs only); otherwise T88 drafts. No "paste the caption"
+  message in this mode.
+- Acceptance: an approved work video is public on `@fadenundstimmung5` with its caption and nobody
+  touches the phone; a rerun never posts it twice; without the secrets drafts work as before.
+- Tests: adapter (upload, publish, unclear answers, reruns, errors), publisher (ledger, no draft
+  message, wiring by secrets).
