@@ -25,6 +25,7 @@ export async function writeTelegramOnlyTenantConfig(tenantsDir: string): Promise
     .replace(/(?:\n {2}#[^\n]*)*\n {2}instagram:\n(?: {4}[^\n]*(?:\n|$))+/, '\n')
     .replace(/(?:\n {2}#[^\n]*)*\n {2}facebook:\n(?: {4}[^\n]*(?:\n|$))+/, '\n')
     .replace(/(?:\n {2}#[^\n]*)*\n {2}youtube:\n(?: {4}[^\n]*(?:\n|$))+/, '\n')
+    .replace(/(?:\n {2}#[^\n]*)*\n {2}tiktok:\n(?: {4}[^\n]*(?:\n|$))+/, '\n')
     .replace(/(?:\n {2}#[^\n]*)*\n {2}pinterest:\n(?: {4}[^\n]*(?:\n|$))+/, '\n');
   const config = parse(stripped) as { channels: Record<string, unknown> };
   if (
@@ -33,6 +34,7 @@ export async function writeTelegramOnlyTenantConfig(tenantsDir: string): Promise
     'facebook' in config.channels ||
     'threads' in config.channels ||
     'youtube' in config.channels ||
+    'tiktok' in config.channels ||
     'pinterest' in config.channels
   ) {
     throw new Error('tenant config strip failed: expected telegram-only channels');

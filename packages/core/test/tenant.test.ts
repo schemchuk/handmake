@@ -118,6 +118,7 @@ describe('parseTenantConfig', () => {
     });
     expect(config.channels.facebook).toEqual({ language: 'de' });
     expect(config.channels.youtube).toEqual({ language: 'de' });
+    expect(config.channels.tiktok).toEqual({ language: 'de' });
     expect(config.channels.threads).toEqual({ language: 'de', delay: { minutes: 90 } });
     expect(Object.keys(config.channels)).toEqual([
       'telegram',
@@ -125,9 +126,21 @@ describe('parseTenantConfig', () => {
       'facebook',
       'threads',
       'youtube',
+      'tiktok',
       'pinterest',
     ]);
     expect(config.offerings).toEqual([]);
+  });
+
+  it('keeps TikTok to a tenant language and labels it by its brand (T88)', () => {
+    const wrong = realConfig().replace(
+      '  tiktok:\n    language: de',
+      '  tiktok:\n    language: fr',
+    );
+    expect(wrong).not.toBe(realConfig());
+    expect(() => parseTenantConfig(wrong)).toThrow('tiktok.language must be in tenant languages');
+    expect(channelLabel('tiktok')).toBe('TikTok');
+    expect(channelLabel('youtube')).toBe('YouTube');
   });
 
   it('reads one meeting day or several, always as weekdays (T84)', () => {

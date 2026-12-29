@@ -7,6 +7,7 @@ import {
   createPinterestAdapter,
   createTelegramAdapter,
   createThreadsAdapter,
+  createTiktokAdapter,
   createYoutubeAdapter,
 } from '@handmake/channels';
 import {
@@ -59,7 +60,7 @@ import { numberBallotPhotos } from './photos/number';
 import { createPublishCallbackSender } from './publish-callback';
 import type { PublishCallbackSender } from './publish-callback';
 import { parseDispatchPayload } from './payload';
-import { savePinterestRefreshToken } from './pinterest-token';
+import { savePinterestRefreshToken, saveTiktokRefreshToken } from './pinterest-token';
 import { requiredEnv } from './required-env';
 import { loadTenantConfig } from './tenant-config';
 import { prepareWorkPublication } from './work-publication';
@@ -135,6 +136,14 @@ export function defaultRegistry(
     } else if (key === 'youtube') {
       // F43: fixed-name secrets resolve per delivery; uploads the work video.
       registry.register(createYoutubeAdapter());
+    } else if (key === 'tiktok') {
+      // T88: inbox drafts; a rotated refresh token goes back to GitHub Secrets.
+      registry.register(
+        createTiktokAdapter({
+          fetchImpl,
+          saveRefreshToken: (token) => saveTiktokRefreshToken(token, env),
+        }),
+      );
     } else if (key === 'facebook') {
       // Same Meta Graph pattern as Instagram (T26b): fixed-name secrets,
       // publisher-prepared public photo URLs — nothing to wire here.
@@ -160,6 +169,8 @@ export function contestErrorCode(error: unknown): string {
     'ThreadsAdapterError',
     'TelegramAdapterError',
     'YoutubeAdapterError',
+    'TiktokAdapterError',
+    'TiktokRenderError',
     'PinterestAdapterError',
     'FacebookRenderError',
     'InstagramRenderError',
@@ -339,7 +350,9 @@ export async function runPublish(
   // later ones skip the no-op second push (PR #96 review note 4).
   let contentPushed = false;
   const failures: string[] = [];
-  // T78: a YouTube failure must not hold back the work video on the other channels.
+  // T78: a YouTube (T88: or TikTok) failure must not hold back the work video
+  // on the other channels.
+  const lateChannels = new Set(['youtube', 'tiktok']);
   const lateFailures: string[] = [];
   const channelOperations = new Map<string, SendOperation[]>();
   for (const channel of runChannels) {
@@ -416,7 +429,7 @@ export async function runPublish(
       ledger = markFailed(ledger, channel, message, now);
       await persistLedger();
       await notify('operator', `publish render failed on ${channel}: ${message}`);
-      (channel === 'youtube' ? lateFailures : failures).push(
+      (lateChannels.has(channel) ? lateFailures : failures).push(
         `channel "${channel}" render failed: ${message}`,
       );
       continue;
@@ -515,7 +528,7 @@ export async function runPublish(
           photos: photoBytes,
           ...(photoUrls !== undefined && { photoUrls }),
           ...(videoUrl !== undefined && { videoUrl }),
-          ...((channel === 'youtube' || channel === 'pinterest') &&
+          ...((channel === 'youtube' || channel === 'tiktok' || channel === 'pinterest') &&
             workVideo && { video: workVideo }),
         },
         {
@@ -532,6 +545,14 @@ export async function runPublish(
       ledger = markDone(ledger, channel, deps.now ?? new Date());
       delivered[channel] = ledger.channels[channel]!.remoteIds;
       log(`channel ${channel}: delivered ${delivered[channel]!.length} remote id(s)`);
+      // T88: the inbox draft has no caption; the author pastes it in the TikTok app.
+      const tiktokCaption =
+        channel === 'tiktok' ? ops.find((op) => op.kind === 'video') : undefined;
+      if (tiktokCaption?.kind === 'video' && startAt < ops.length)
+        await notify(
+          'author',
+          `TikTok: відео чекає в чернетках застосунку TikTok (Вхідні). Відкрий його, встав підпис і опублікуй.\n\n${tiktokCaption.caption ?? ''}`,
+        );
     } catch (error) {
       const message = errorMessage(error);
       ledger = markFailed(ledger, channel, message, now);
@@ -541,7 +562,7 @@ export async function runPublish(
         `publish failed for ${post.tenant}/${post.id} on ${channel}: ${message}`,
       );
       log(`channel ${channel}: delivery failed (${contestErrorCode(error)})`);
-      (channel === 'youtube' ? lateFailures : failures).push(
+      (lateChannels.has(channel) ? lateFailures : failures).push(
         `channel "${channel}" delivery failed: ${message}`,
       );
       continue;
