@@ -28,11 +28,14 @@ console.log('\nOpen this link logged in as @fadenundstimmung5 and allow access:\
 console.log(auth.toString() + '\n');
 
 const rl = createInterface({ input: process.stdin, output: process.stdout });
-const pasted = (await rl.question('Paste the full address the browser shows after consent: ')).trim();
+const pasted = (
+  await rl.question('Paste the full address the browser shows after consent: ')
+).trim();
 rl.close();
 const back = URL.canParse(pasted) ? new URL(pasted).searchParams : new URLSearchParams();
 const code = back.get('code');
-if (back.get('state') !== state || !code) throw new Error('Not the address for this consent; run again');
+if (back.get('state') !== state || !code)
+  throw new Error('Not the address for this consent; run again');
 
 const response = await fetch('https://open.tiktokapis.com/v2/oauth/token/', {
   method: 'POST',
