@@ -8,6 +8,10 @@
   video must be public on TikTok with its caption; then T89 is accepted. Way back to drafts: delete
   the secret `BUFFER_API_KEY`. Legal, open: the TikTok paragraph of the Datenschutzerklärung (his OK)
   should name Buffer.
+- **TikTok profile (2026-12-29):** stays a personal account, bio ends with "Impressum: fadenundstimmung.de"
+  (a clickable link needs 1,000 followers or a registered business). Reminders: from 2027-01-05 rename
+  "Fadenundstimmung" to "Faden und Stimmung"; after the first public video add TikTok to `site.profiles`
+  (the footer in `Base.astro` would print "Tiktok", fix the label there).
 - **Moved 2026-12-29:** the repo lives in `~/VS_Code_projects/faden-und-stimmung/handmake`, next to the
   new sister project `stichfilm` (videos on handmade themes, private repo, gate 1). PR #242: reel units
   point there; installed units updated, watcher restarted. Brain `projects.toml` updated.
