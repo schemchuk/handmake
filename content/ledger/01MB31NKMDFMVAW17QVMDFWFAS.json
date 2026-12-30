@@ -1,0 +1,36 @@
+{
+  "tenantId": "faden-und-stimmung",
+  "postId": "01MB31NKMDFMVAW17QVMDFWFAS",
+  "channels": {
+    "telegram": {
+      "status": "pending",
+      "remoteIds": [],
+      "updatedAt": "2026-12-30T08:45:51.991Z"
+    },
+    "instagram": {
+      "status": "pending",
+      "remoteIds": [],
+      "updatedAt": "2026-12-30T08:45:51.991Z"
+    },
+    "facebook": {
+      "status": "pending",
+      "remoteIds": [],
+      "updatedAt": "2026-12-30T08:45:51.991Z"
+    },
+    "threads": {
+      "status": "pending",
+      "remoteIds": [],
+      "updatedAt": "2026-12-30T08:45:51.991Z"
+    },
+    "youtube": {
+      "status": "pending",
+      "remoteIds": [],
+      "updatedAt": "2026-12-30T08:45:51.991Z"
+    },
+    "tiktok": {
+      "status": "pending",
+      "remoteIds": [],
+      "updatedAt": "2026-12-30T08:45:51.991Z"
+    }
+  }
+}
