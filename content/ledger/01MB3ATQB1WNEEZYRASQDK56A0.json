@@ -37,9 +37,11 @@
       "updatedAt": "2026-12-31T17:31:34.299Z"
     },
     "tiktok": {
-      "status": "pending",
-      "remoteIds": [],
-      "updatedAt": "2026-12-31T17:30:52.232Z"
+      "status": "done",
+      "remoteIds": [
+        "6b3691785ba8f61323944519"
+      ],
+      "updatedAt": "2026-12-31T17:33:47.544Z"
     }
   }
 }
