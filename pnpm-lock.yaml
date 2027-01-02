@@ -260,8 +260,8 @@ importers:
         specifier: ^5.3.2
         version: 5.3.2
       '@fontsource/gabriela':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@handmake/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -819,8 +819,8 @@ packages:
   '@fontsource-variable/onest@5.3.2':
     resolution: {integrity: sha512-rxvxSvCVTwzIX8tg6GCrvhlumgTmLF1ehIVlUXrw+uiX4neFgS5g8eT3zalksoXjlUzY3igg9Rr72h3hKbwc4w==}
 
-  '@fontsource/gabriela@5.3.1':
-    resolution: {integrity: sha512-fbWztlJkw/EgS8p5tW3l1lqcus02QY0YtqyFmgsUGCTAJQ4esQQERfZDppAhbLeB9+tD8S1zyCwN30GTpgUvzA==}
+  '@fontsource/gabriela@6.0.0':
+    resolution: {integrity: sha512-y4XD7dx3HfsjbgCSXBpeZK1H4P6G8pM51uu0FW7E7MrL8psr5BxSwl6SgVzTEwYsVP+M/Tvwbv2hloUnmR+Cpw==}
 
   '@grammyjs/types@5.2.0':
     resolution: {integrity: sha512-URnzUV3rBEkEtsHz/+/na8uDJS45eD0vXGM73Ucps2nKpdVfhT4+EyYV8lDftazVRoWN2mT2hjMzMEbSPURBhA==}
@@ -2916,7 +2916,7 @@ snapshots:
 
   '@fontsource-variable/onest@5.3.2': {}
 
-  '@fontsource/gabriela@5.3.1': {}
+  '@fontsource/gabriela@6.0.0': {}
 
   '@grammyjs/types@5.2.0': {}
 
