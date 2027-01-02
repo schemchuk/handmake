@@ -19,12 +19,12 @@
     "@handmake/ai": "workspace:*",
     "@handmake/channels": "workspace:*",
     "@handmake/core": "workspace:*",
-    "grammy": "^1.48.0"
+    "grammy": "^1.48.1"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261217.1",
+    "@cloudflare/workers-types": "^5.20261227.1",
     "miniflare": "^4.20260730.0",
-    "tsx": "^4.23.16",
+    "tsx": "^4.23.18",
     "wrangler": "^4.177.0"
   }
 }
